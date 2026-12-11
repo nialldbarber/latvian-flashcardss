@@ -1,0 +1,1261 @@
+// Latvian Flashcards: the view. app.ts holds the decks, songs and drills and answers each source.
+// One daily queue (app.ts, queue.ts) over words, sentences, song lines and endings, scheduled as
+// Anki does. Songs come from tools/song.mjs on the Mac, with their lyrics and translations
+// final: the app never edits them.
+shape Card
+  id: string
+  front: string
+  back: string
+  exampleLv: string
+  exampleEn: string
+  note: string
+  // The card's word as the example spells it (often inflected) and where it starts in
+  // exampleLv, or -1 when it is not there: only for marking it, never shown by itself.
+  exampleForm: string
+  exampleStart: number
+  // The recording's asset path, or "" when the card has none (tools/audio.mjs).
+  wordAudio: string
+  sentenceAudio: string
+
+shape Deck
+  id: string
+  title: string
+  cards: Card[]
+
+shape Reply
+  ok: bool
+  error: string
+
+shape Letter
+  id: string
+  typed: string
+  expected: string
+  correct: bool
+
+// A typed answer set against the expected one, with a note when the ending has a rule worth showing.
+shape Comparison
+  correct: bool
+  letters: Letter[]
+  note: string
+  explain: string
+
+shape DeckCount
+  id: string
+  newCount: number
+  learnCount: number
+  dueCount: number
+
+shape Time
+  epochAtZero: number
+  utcOffset: number
+
+shape Tile
+  id: string
+  text: string
+  key: string
+
+// Whatever the queue asks next. `type` is word, cloze, listening, listen, gap, order or ending.
+shape Task
+  key: string
+  type: string
+  deck: string
+  heading: string
+  title: string
+  tag: string
+  card: Card
+  audio: string
+  start: number
+  end: number
+  lv: string
+  en: string
+  literal: string
+  note: string
+  lineNo: number
+  before: string
+  hidden: string
+  after: string
+  options: string[]
+  tiles: Tile[]
+  expect: string
+  prompt: string
+  declension: string
+  grammar: string
+  grammarTitle: string
+
+shape Tally
+  words: number
+  sentences: number
+  songLines: number
+  endings: number
+  total: number
+  minutes: number
+
+shape Queue
+  scope: string
+  kind: string
+  tasks: Task[]
+  again: string
+  hard: string
+  good: string
+  easy: string
+  tally: Tally
+  done: number
+  due: number
+  learning: number
+  fresh: number
+
+shape Day
+  key: string
+  label: string
+  minutes: number
+  today: bool
+
+shape Resume
+  id: string
+  title: string
+  artist: string
+  line: number
+  lines: number
+  learnt: number
+  started: bool
+
+shape Overview
+  dateText: string
+  tally: Tally
+  done: number
+  doneMinutes: number
+  streak: number
+  week: Day[]
+  weekMinutes: number
+  weekTop: number
+  tomorrow: number
+  song: Resume
+
+shape Word
+  id: string
+  surface: string
+  start: number
+  end: number
+  lemma: string
+  gloss: string
+  grammar: string
+  cardId: string
+  timed: bool
+
+shape Line
+  id: string
+  start: number
+  end: number
+  lv: string
+  en: string
+  literal: string
+  note: string
+  words: Word[]
+  learnt: bool
+
+shape Song
+  id: string
+  title: string
+  artist: string
+  album: string
+  year: number
+  audio: string
+  lines: Line[]
+  learnt: number
+  total: number
+  duration: number
+
+shape WordInfo
+  found: bool
+  deck: string
+  back: string
+  exampleLv: string
+  exampleEn: string
+  exampleStart: number
+  exampleForm: string
+  wordAudio: string
+  sentenceAudio: string
+
+shape Cell
+  id: string
+  stem: string
+  end: string
+
+shape Row
+  id: string
+  cells: Cell[]
+
+shape NoteExample
+  before: string
+  hit: string
+  after: string
+  en: string
+
+shape Note
+  id: string
+  title: string
+  sub: string
+  group: string
+  about: string[]
+  head: string[]
+  rows: Row[]
+  examples: NoteExample[]
+
+routes nav
+  tab today "/"
+    mix "/study"
+  tab decks "/decks"
+    study "/decks/:id"
+    import "/import"
+  tab songs "/songs"
+    song "/songs/:id"
+    wordsheet "/songs/:id/word/:line/:word"
+  tab grammar "/grammar"
+    note "/grammar/:id"
+
+font "Literata"
+  400 = "assets/fonts/Literata-Regular.ttf"
+  600 = "assets/fonts/Literata-SemiBold.ttf"
+
+keyframes turn
+  from opacity=0 scale="0.92"
+
+fn countText(n: number): string = `${n} ${n == 1 ? "card" : "cards"}`
+
+// "3 due · 2 learning · 10 new", or "" when nothing is left today.
+fn leftText(due: number, learning: number, fresh: number): string = [due > 0 ? `${due} due` : "", learning > 0 ? `${learning} learning` : "", fresh > 0 ? `${fresh} new` : ""].filter(p => p != "").join(" · ")
+
+fn deckText(counts: DeckCount[], id: string, total: number): string = match first(counts.filter(c => c.id == id)) { case some(c) => (c.dueCount + c.learnCount + c.newCount == 0 ? `Done for today · ${countText(total)}` : leftText(c.dueCount, c.learnCount, c.newCount)), case none => countText(total) }
+
+fn mmss(s: number): string = `${floor(max(0, s) / 60)}:${floor(max(0, s)) % 60 < 10 ? "0" : ""}${floor(max(0, s)) % 60}`
+
+// The line playing at time t: the last one that has started.
+fn lineAt(lines: Line[], t: number): number = max(0, lines.filter(l => l.start <= t).length - 1)
+
+fn linesText(n: number): string = `${n} ${n == 1 ? "line" : "lines"}`
+
+fn minutesText(m: number): string = m >= 60 ? `${floor(m / 60)} h ${m % 60} min` : `${m} min`
+
+fn barHeight(minutes: number, most: number): number = minutes <= 0 ? 3 : max(8, round(64 * minutes / max(1, most)))
+
+fn kindName(type: string): string = type == "word" ? "Words" : (type == "cloze" ? "Gaps" : "Listen")
+
+component App
+  resource decks = loadDecks() as shape Deck[] else empty()
+  // The decks the app ships (starter-decks.json): read only, never deleted.
+  resource starter = loadStarterDecks() as shape Deck[] else empty()
+  derive library = starter.concat(decks)
+  resource songs = loadSongs() as shape Song[] else empty()
+  resource grammar = loadGrammar() as shape Note[] else empty()
+  mutation imported as shape Reply refreshes decks, counts then afterImport
+  mutation removed as shape Reply refreshes decks, counts
+  mutation moved as shape Reply refreshes overview
+  mutation added as shape Reply refreshes decks, counts, info
+  derive importError = match imported { case some(r) => r.error, case none => "" }
+  derive addError = match added { case some(r) => r.error, case none => "" }
+  derive addedOk = match added { case some(r) => r.ok, case none => false }
+
+  state title = ""
+  state fileName = ""
+  state filePath = ""
+
+  // What to study: "" is everything; in a deck, the kind of card (word, cloze, listening).
+  state practice = "word"
+  state draft = ""
+  mutation checked as shape Comparison then afterCheck
+  state flipped = false
+  // New cards a day, across all decks (Anki's own default is 20 for each deck).
+  state newPerDay = 10 persist
+  // "Learn more" for one day: extra new cards, forgotten when the day changes.
+  state bonus = 0 persist
+  state bonusDay = "" persist
+  // Milliseconds since launch, ticked each minute: only for the day the home screen counts.
+  state now = 0
+  resource time = exactTime() as shape Time
+  // The day starts at 4 am, as Anki's does.
+  derive today = formatDate(time.epochAtZero + now - 14400000, time.utcOffset, "iso")
+  derive limit = newPerDay + (bonusDay == today ? bonus : 0)
+  resource counts = loadCounts(today, limit) as shape DeckCount[] else empty()
+  resource overview = loadOverview(today, limit) when time.epochAtZero > 0 as shape Overview
+  // The reply to opening the queue or grading a card: the next card to show.
+  mutation session as shape Queue refreshes counts, overview then afterStudy
+  // Which side is the question: Latvian (the CSV's front) unless reversed.
+  state reversed = false persist
+  // The recording being played: the one player's source.
+  state playing = ""
+  state sessionDone = 0
+  state pickedOption = ""
+  state placed = []
+  state typing = false
+
+  // The recording of a song line in a study card: its own player, stopped at the line's end.
+  state linePaused = true
+  state lineAt = 0
+  state lineSlow = false
+
+  derive route = top(nav).name
+  derive studying = route == "mix" or route == "study"
+  derive scope = route == "study" ? top(nav).params.id : ""
+  derive isDeck = route == "study" and not scope.startsWith("song-") and scope != "endings"
+  derive kindNow = isDeck ? practice : ""
+  derive ready = match session { case some(s) => (s.scope == scope and s.kind == kindNow), case none => false }
+  derive current = match session { case some(s) => ((s.scope == scope and s.kind == kindNow) ? first(s.tasks) : none), case none => none }
+  derive left = match session { case some(s) => ((s.scope == scope and s.kind == kindNow) ? (first(s.tasks) == none ? "Nothing due" : leftText(s.due, s.learning, s.fresh)) : ""), case none => "" }
+  derive remaining = match session { case some(s) => s.tally.total, case none => 0 }
+
+  task tick mount
+    every(60000, step)
+  // A study screen with no card yet (a relaunch on it) asks for one.
+  task resume when studying and not ready and not pending(session) and time.epochAtZero > 0
+    after(1, reopen)
+  derive deckName = scope == "endings" ? "Endings" : (scope.startsWith("song-") ? (match first(songs.filter(x => `song-${x.id}` == scope)) { case some(x) => x.title, case none => "Song" }) : (match first(library.filter(d => d.id == scope)) { case some(d) => d.title, case none => "" }))
+
+  // --- The song open in the player ---
+  state lineIdx = 0
+  state paused = true
+  state seek = 0
+  state at = 0
+  state loopLine = false
+  state slow = false
+  state showEn = false
+  state wordKey = ""
+  state openedSong = ""
+  task enterSong when route == "song" and openedSong != songId and songs.length > 0
+    after(1, initPlayer)
+  derive songId = (route == "song" or route == "wordsheet") ? top(nav).params.id : ""
+  derive song = first(songs.filter(s => s.id == songId))
+  derive wordInfoKey = route == "wordsheet" ? wordKey : ""
+  resource info = wordInfo(wordInfoKey) when wordInfoKey != "" as shape WordInfo
+
+  action openImport
+    title = ""
+    fileName = ""
+    filePath = ""
+    nav = push(nav, "/import")
+  action back
+    nav = back(nav)
+  action follow(url: string)
+    nav = go(nav, url)
+  action pick(name: string)
+    nav = select(nav, name)
+  action editTitle(v: string)
+    title = v
+  action pickFile
+    showPicker("csv")
+  action picked(files: Picked[])
+    fileName = match files.at(0) { case some(f) => f.name, case none => fileName }
+    filePath = match files.at(0) { case some(f) => f.path, case none => filePath }
+  action saveDeck
+    if title.trim() != "" and filePath != "" and not pending(imported)
+      send imported = importDeck(title.trim(), filePath)
+  action afterImport
+    if importError == "" and top(nav).name == "import"
+      nav = back(nav)
+  action deleteDeck(id: string)
+    send removed = removeDeck(id)
+
+  action step
+    now = performanceNow()
+  action setLimit(v: string)
+    newPerDay = match parseNumber(v) { case some(n) => n, case none => newPerDay }
+  action moreNew
+    bonus = (bonusDay == today ? bonus : 0) + 10
+    bonusDay = today
+
+  // --- Studying ---
+  action resetCard
+    flipped = false
+    draft = ""
+    pickedOption = ""
+    placed = []
+    typing = false
+    checked = none
+    playing = ""
+    linePaused = true
+    lineAt = 0
+  action startAll
+    let stamp = time.epochAtZero + performanceNow()
+    now = performanceNow()
+    sessionDone = 0
+    send session = studyNext("", "", stamp, formatDate(stamp - 14400000, time.utcOffset, "iso"), limit, "", "")
+    nav = push(nav, "/study")
+  action start(id: string)
+    let stamp = time.epochAtZero + performanceNow()
+    now = performanceNow()
+    practice = "word"
+    sessionDone = 0
+    send session = studyNext("", "", stamp, formatDate(stamp - 14400000, time.utcOffset, "iso"), limit, id, "word")
+    nav = push(nav, path("study", id))
+  action startEndings
+    let stamp = time.epochAtZero + performanceNow()
+    now = performanceNow()
+    sessionDone = 0
+    send session = studyNext("", "", stamp, formatDate(stamp - 14400000, time.utcOffset, "iso"), limit, "endings", "")
+    nav = push(nav, path("study", "endings"))
+  action studySong(id: string)
+    let stamp = time.epochAtZero + performanceNow()
+    now = performanceNow()
+    sessionDone = 0
+    send session = studyNext("", "", stamp, formatDate(stamp - 14400000, time.utcOffset, "iso"), limit, `song-${id}`, "")
+    nav = push(nav, path("study", `song-${id}`))
+  action reopen
+    let stamp = time.epochAtZero + performanceNow()
+    send session = studyNext("", "", stamp, formatDate(stamp - 14400000, time.utcOffset, "iso"), limit, scope, kindNow)
+  action afterStudy
+    resetCard()
+  action setPractice(kind: string)
+    practice = kind
+    resetCard()
+    let stamp = time.epochAtZero + performanceNow()
+    send session = studyNext("", "", stamp, formatDate(stamp - 14400000, time.utcOffset, "iso"), limit, scope, kind)
+  action editAnswer(value: string)
+    draft = value
+  action insertLetter(value: string)
+    draft = draft + value
+  action choose(option: string)
+    pickedOption = option
+    draft = option
+    checkWith(option)
+  action typeIt
+    typing = true
+  action place(id: string)
+    placed = placed.concat([id])
+  action unplace(id: string)
+    placed = placed.filter(p => p != id)
+  action clearTiles
+    placed = []
+  action check
+    checkWith(draft)
+  action checkWith(typed: string)
+    if not pending(checked)
+      match current
+        case some(c)
+          if c.type == "order"
+            send checked = checkAnswer(curTiles.length == placed.length ? placed.map(id => curTiles.filter(t => t.id == id).map(t => t.key).join("")).join(" ") : "", c.expect, "")
+          else if c.type == "cloze"
+            send checked = checkAnswer(typed, c.card.exampleForm, c.card.front)
+          else if c.type == "listening"
+            send checked = checkAnswer(typed, c.card.exampleLv, "")
+          else if c.type == "gap" or c.type == "ending"
+            send checked = checkAnswer(typed, c.expect, c.card.front)
+          else
+            flipped = true
+        case none
+          flipped = false
+  action afterCheck
+    flipped = true
+  action flip
+    flipped = not flipped
+  // Plays a recording from its start, also when it is the one already loaded.
+  action say(src: string)
+    if playing == src
+      load("player")
+    playing = src
+    haptic("selection")
+  action setReversed(r: bool)
+    reversed = r
+    flipped = false
+  action grade(g: string)
+    if flipped and not pending(session)
+      match current
+        case some(c)
+          let stamp = time.epochAtZero + performanceNow()
+          sessionDone = sessionDone + 1
+          send session = studyNext(c.key, g, stamp, formatDate(stamp - 14400000, time.utcOffset, "iso"), limit, scope, kindNow)
+        case none
+          flipped = false
+  // A song line's own audio: play it from its start, stop at its end.
+  action playLine(start: number)
+    fastSeek("line-audio", start)
+    lineAt = start
+    linePaused = false
+  action toggleLine(start: number)
+    if linePaused
+      fastSeek("line-audio", start)
+      lineAt = start
+      linePaused = false
+    else
+      linePaused = true
+  action lineTicked(t: number)
+    lineAt = t
+    match current
+      case some(c)
+        if c.end > 0 and t >= c.end
+          linePaused = true
+      case none
+        linePaused = true
+  action slowLine
+    lineSlow = not lineSlow
+
+  derive curTiles = match current { case some(c) => c.tiles, case none => [] }
+  derive freeTiles = curTiles.filter(t => not placed.includes(t.id))
+  derive placedText = placed.map(id => curTiles.filter(t => t.id == id).map(t => t.text).join("")).join(" ")
+
+  // --- The player ---
+  derive playerLine = match song { case some(s) => first(s.lines.slice(lineIdx, lineIdx + 1)), case none => none }
+  derive lastEnd = match song { case some(s) => max(1, s.duration), case none => 1 }
+  // Opens at the line the person was last on, paused, with the recording at that line's start.
+  action initPlayer
+    match song
+      case some(s)
+        let resume = (overview.song.id == s.id and overview.song.started) ? max(0, overview.song.line - 1) : 0
+        openedSong = s.id
+        lineIdx = resume
+        paused = true
+        loopLine = false
+        showEn = false
+        match first(s.lines.slice(resume, resume + 1))
+          case some(l)
+            seek = l.start
+            at = l.start
+          case none
+            seek = 0
+            at = 0
+      case none
+        showEn = false
+  action goLine(i: number)
+    match song
+      case some(s)
+        let n = max(0, min(s.lines.length - 1, i))
+        lineIdx = n
+        showEn = false
+        match first(s.lines.slice(n, n + 1))
+          case some(l)
+            fastSeek("song-audio", l.start)
+            at = l.start
+            send moved = markLast(s.id, l.id)
+          case none
+            showEn = false
+      case none
+        showEn = false
+  action togglePlay
+    paused = not paused
+  // The thumb seeks the recording as it moves, so a release that never arrives
+  // costs nothing: the next tick reports the time the thumb chose.
+  action previewSong(t: number)
+    let target = max(0, min(lastEnd, t))
+    fastSeek("song-audio", target)
+    at = target
+    loopLine = false
+    match song
+      case some(s)
+        let i = lineAt(s.lines, target)
+        if i != lineIdx
+          showEn = false
+        lineIdx = i
+      case none
+        showEn = false
+  action scrubSong(t: number)
+    let target = max(0, min(lastEnd, t))
+    fastSeek("song-audio", target)
+    at = target
+    match song
+      case some(s)
+        let i = lineAt(s.lines, target)
+        lineIdx = i
+        send moved = markLast(s.id, match first(s.lines.slice(i, i + 1)) { case some(l) => l.id, case none => "" })
+      case none
+        showEn = false
+  action toggleLoop
+    loopLine = not loopLine
+  action toggleSlow
+    slow = not slow
+  action toggleEn
+    showEn = not showEn
+  action songTicked(t: number)
+    at = t
+    match song
+      case some(s)
+        match playerLine
+          case some(l)
+            if loopLine and t >= l.end
+              fastSeek("song-audio", l.start)
+              at = l.start
+            else if not loopLine and not paused
+              let i = lineAt(s.lines, t)
+              if i != lineIdx
+                lineIdx = i
+                showEn = false
+                send moved = markLast(s.id, match first(s.lines.slice(i, i + 1)) { case some(x) => x.id, case none => "" })
+          case none
+            showEn = false
+      case none
+        showEn = false
+  action openWord(lineId: string, wordId: string, lemma: string, surface: string)
+    wordKey = lemma != "" ? lemma : surface
+    added = none
+    nav = push(nav, path("wordsheet", songId, lineId, wordId))
+  action addToDeck(lineId: string, wordId: string)
+    match song
+      case some(s)
+        send added = addWord(s.id, lineId, wordId)
+      case none
+        showEn = false
+
+  view
+    main testId="root" navigationKey=`${top(nav).id}` navigationBack="close" navigate=follow width="100%" height="100%" display="flex" flex-direction="column" background-color="surface.page" color="ink"
+      column flex=1 min-height=0 position="relative"
+        for t in nav.tabs key=t.name
+          column role="tabpanel" id=`panel-${t.name}` position="absolute" inset=0 display=(nav.tab == t.name ? "flex" : "none")
+            for e in t.stack key=e.id
+              if e.name == "today"
+                column navigationKey=`${e.id}` navigationScroll="today-scroll" position="absolute" inset=0
+                  header display="flex" align-items="center"
+                    text "Today" role="heading" aria-level=1 flex=1
+                  scroll id="today-scroll" flex=1 min-height=0 scrollbar-width="none"
+                    if time.epochAtZero > 0
+                      column
+                        column padding=16 gap=16 testId="today"
+                          row align-items="center" justify-content="space-between" gap=8 flex-wrap="wrap"
+                            text overview.dateText font="-exact-subheadline" color="ink.secondary" testId="date"
+                            row align-items="center" gap=6 padding="6px 12px" border-radius=999 background-color="surface.card" border="1px solid var(--line)" aria-label=`${overview.streak} day streak` testId="streak"
+                              image "symbol:activity"
+                              text `${overview.streak} ${overview.streak == 1 ? "day" : "days"}` font-weight=600 font-variant-numeric="tabular-nums"
+                          if overview.tally.total > 0
+                            column gap=14 padding=20 border-radius=24 background-color="surface.card" border="1px solid var(--line)" testId="study-card"
+                              row align-items="baseline" gap=8 flex-wrap="wrap"
+                                text `${overview.tally.total}` font-size="2.75rem" font-weight=700 font-variant-numeric="tabular-nums" testId="due-total"
+                                text `due · about ${overview.tally.minutes} min` color="ink.secondary" testId="due-minutes"
+                              row gap=8 flex-wrap="wrap" padding-top=14 border-top="1px solid var(--line)" testId="counts"
+                                column flex="1 1 5rem" min-width=0 gap=2
+                                  text `${overview.tally.words}` font-weight=700 font-size="1.25rem" font-variant-numeric="tabular-nums" testId="count-words"
+                                  text "words" font="-exact-footnote" color="ink.secondary"
+                                column flex="1 1 5rem" min-width=0 gap=2
+                                  text `${overview.tally.sentences}` font-weight=700 font-size="1.25rem" font-variant-numeric="tabular-nums" testId="count-sentences"
+                                  text "sentences" font="-exact-footnote" color="ink.secondary"
+                                column flex="1 1 5rem" min-width=0 gap=2
+                                  text `${overview.tally.songLines}` font-weight=700 font-size="1.25rem" font-variant-numeric="tabular-nums" testId="count-songs"
+                                  text "song lines" font="-exact-footnote" color="ink.secondary"
+                                column flex="1 1 5rem" min-width=0 gap=2
+                                  text `${overview.tally.endings}` font-weight=700 font-size="1.25rem" font-variant-numeric="tabular-nums" testId="count-endings"
+                                  text "endings" font="-exact-footnote" color="ink.secondary"
+                              button press=startAll buttonStyle="filled" testId="study-all"
+                                text "Study"
+                          else
+                            column gap=10 padding=24 border-radius=24 background-color="surface.card" border="1px solid var(--line)" align-items="center" text-align="center" testId="all-done"
+                              image "symbol:checkmark" color="correct"
+                              text "Done for today" font-family="Literata, Georgia, serif" font-size="1.625rem" font-weight=600
+                              text (overview.done > 0 ? `${overview.done} ${overview.done == 1 ? "card" : "cards"} in ${overview.doneMinutes} min. Tomorrow: ${overview.tomorrow} due.` : `Nothing due. Tomorrow: ${overview.tomorrow} due.`) color="ink.secondary" testId="done-summary"
+                              button press=moreNew buttonStyle="bordered" testId="more-new"
+                                text "Learn 10 more new cards"
+                          if overview.song.id != ""
+                            link href=path("song", overview.song.id) testId="continue-song"
+                              row gap=14 align-items="center" padding=12 border-radius=20 background-color="surface.card" border="1px solid var(--line)"
+                                column width=56 height=56 border-radius=12 align-items="center" justify-content="center" background-color="accent.soft" aria-hidden=true
+                                  image "symbol:waveform" color="accent"
+                                column flex=1 min-width=0 gap=2
+                                  text (overview.tally.total == 0 ? "JUST LISTEN" : "CONTINUE SONG") font="-exact-caption1" font-weight=600 color="ink.secondary"
+                                  text overview.song.title font-family="Literata, Georgia, serif" font-size="1.125rem" font-weight=600
+                                  text (overview.song.started ? `Line ${overview.song.line} · ${overview.song.learnt} / ${linesText(overview.song.lines)} learnt` : `${overview.song.learnt} / ${linesText(overview.song.lines)} learnt`) font="-exact-footnote" color="ink.secondary" testId="continue-detail"
+                          column gap=12 padding=16 border-radius=20 background-color="surface.card" border="1px solid var(--line)" testId="week"
+                            row justify-content="space-between" align-items="baseline"
+                              text "This week" font-weight=600
+                              text minutesText(overview.weekMinutes) font="-exact-footnote" color="ink.secondary" font-variant-numeric="tabular-nums" testId="week-minutes"
+                            row gap=10 align-items="flex-end" height=96 role="img" aria-label=`Minutes studied this week: ${overview.week.map(d => `${d.label} ${d.minutes}`).join(", ")}`
+                              for d in overview.week key=d.key
+                                column flex=1 min-width=0 gap=6 align-items="center" justify-content="flex-end"
+                                  column width="100%" height=barHeight(d.minutes, overview.weekTop) border-radius=5 background-color=(d.today ? "accent" : (d.minutes > 0 ? "ink.secondary" : "line"))
+                                  text d.label font="-exact-caption1" color=(d.today ? "ink" : "ink.secondary") font-weight=(d.today ? 600 : 400)
+                    else
+                      column padding=16
+                        text "Loading" color="ink.secondary"
+              if e.name == "mix" or e.name == "study"
+                column navigationKey=`${e.id}` position="absolute" inset=0
+                  header display="flex" align-items="center"
+                    text (e.name == "mix" ? "Study" : deckName) role="heading" aria-level=2 flex=1 testId="study-title"
+                    text left font="-exact-footnote" color="ink.secondary" testId="left"
+                  column id="study-body" flex=1 min-height=0 padding="8px 16px 16px" gap=14
+                    row gap=12 align-items="center"
+                      column flex=1 height=4 border-radius=2 background-color="surface.muted" overflow="hidden" role="progressbar" aria-label="Session progress" aria-valuemin=0 aria-valuemax=(sessionDone + remaining) aria-valuenow=sessionDone testId="progress"
+                        column height=4 background-color="ink" width=`${sessionDone + remaining == 0 ? 0 : floor(100 * sessionDone / (sessionDone + remaining))}%`
+                      text `${sessionDone} / ${sessionDone + remaining}` font="-exact-footnote" color="ink.secondary" font-variant-numeric="tabular-nums" testId="count"
+                    if e.name == "study" and isDeck
+                      row gap=8 flex-wrap="wrap" role="radiogroup" aria-label="Study mode"
+                        for kind in ["word", "cloze", "listening"] key=kind
+                          button press=setPractice(kind) disabled=pending(session) role="radio" aria-checked=(practice == kind) flex="1 1 5rem" min-width=0 buttonStyle="bordered" testId=`mode-${kind}`
+                            text kindName(kind)
+                    row display=(e.name == "study" and isDeck and practice == "word" ? "flex" : "none") role="radiogroup" aria-label="Question side" testId="direction"
+                      button role="radio" aria-checked=(not reversed) press=setReversed(false) -exact-press-haptic="selection" flex=1 testId="lv-first"
+                        text "Latvian first"
+                      button role="radio" aria-checked=reversed press=setReversed(true) -exact-press-haptic="selection" flex=1 testId="en-first"
+                        text "English first"
+                    match current
+                      case some(c)
+                        column flex=1 min-height=0 overflow-y="auto" gap=18 padding=4 testId="task" scrollbar-width="none"
+                          row align-items="center" justify-content="space-between" gap=8
+                            text `${c.heading}${c.title != "" ? ` · ${c.title}` : ""}`.toUpperCase() font="-exact-caption1" font-weight=600 color="ink.secondary" flex=1 min-width=0 testId="heading"
+                            text c.tag font="-exact-caption1" color="ink.secondary" testId="tag"
+                          if c.type == "word"
+                            button press=flip -exact-press-haptic="impact-light" flex=1 min-width=0 testId="card" aria-label=(flipped ? "Show front" : "Show answer")
+                              if flipped
+                                column animation="turn 220ms ease-out both" flex=1 align-self="stretch" min-width=0 gap=18 padding=22 border-radius=24 background-color="surface.card" border="1px solid var(--line)" testId="back-face"
+                                  column align-items="center" gap=10 padding-top=8
+                                    text (reversed ? c.card.back : c.card.front) font-family="Literata, Georgia, serif" font-size="1.375rem" color="ink.secondary" text-align="center" testId="question-echo"
+                                    column height=1 align-self="stretch" background-color="line"
+                                    text (reversed ? c.card.front : c.card.back) font-family="Literata, Georgia, serif" font-size="1.75rem" font-weight=600 text-align="center" testId="face"
+                                    if c.card.note != ""
+                                      text c.card.note font="-exact-footnote" color="ink.secondary" text-align="center" testId="note"
+                                  // The example holds the Latvian word, so it waits for the answer side.
+                                  if c.card.exampleLv != ""
+                                    column align-items="flex-start" gap=6 padding=16 border-radius=16 background-color="surface.page" margin-top="auto" testId="example"
+                                      if c.card.exampleStart >= 0
+                                        text font-family="Literata, Georgia, serif" font-size="1.25rem" line-height=1.5 padding-bottom="0.25rem" testId="example-lv"
+                                          text c.card.exampleLv.slice(0, c.card.exampleStart)
+                                          text c.card.exampleForm font-weight=700 color="accent" text-decoration="underline" testId="example-word"
+                                          text c.card.exampleLv.slice(c.card.exampleStart + c.card.exampleForm.length)
+                                      else
+                                        text c.card.exampleLv font-family="Literata, Georgia, serif" font-size="1.25rem" line-height=1.5 padding-bottom="0.25rem" testId="example-lv"
+                                      if c.card.exampleEn != ""
+                                        text c.card.exampleEn font="-exact-subheadline" color="ink.secondary" testId="example-en"
+                              else
+                                column animation="turn 220ms ease-out both" flex=1 align-self="stretch" min-width=0 align-items="center" justify-content="center" gap=12 padding=24 border-radius=24 background-color="surface.card" border="1px solid var(--line)" testId="front-face"
+                                  text (reversed ? c.card.back : c.card.front) font-family="Literata, Georgia, serif" font-size="1.75rem" font-weight=600 text-align="center" testId="face"
+                                  text "Tap to turn over" font="-exact-footnote" color="ink.secondary"
+                            // The Latvian word is the answer when English comes first, and the example
+                            // holds it, so each is offered only once it is on screen.
+                            if (c.card.wordAudio != "" and (flipped or not reversed)) or (c.card.sentenceAudio != "" and flipped)
+                              row gap=8 justify-content="center" testId="listen"
+                                if c.card.wordAudio != "" and (flipped or not reversed)
+                                  button press=say(c.card.wordAudio) buttonStyle="bordered" testId="say-word"
+                                    image "symbol:speaker"
+                                    text "Word"
+                                if c.card.sentenceAudio != "" and flipped
+                                  button press=say(c.card.sentenceAudio) buttonStyle="bordered" testId="say-sentence"
+                                    image "symbol:speaker"
+                                    text "Sentence"
+                          if c.type == "cloze" or c.type == "listening"
+                            column flex=1 min-height=0 gap=18 testId="sentence-card"
+                              if c.type == "listening"
+                                button press=say(c.card.sentenceAudio) buttonStyle="bordered" testId="play-prompt"
+                                  image "symbol:speaker"
+                                  text "Play sentence"
+                              if c.type == "cloze" or flipped
+                                text font-family="Literata, Georgia, serif" font-size="1.875rem" line-height=1.45 font-weight=500 padding-bottom=12 testId="sentence-prompt"
+                                  if c.type == "cloze"
+                                    text c.card.exampleLv.slice(0, c.card.exampleStart)
+                                    if flipped
+                                      match checked
+                                        case some(r)
+                                          text c.card.exampleForm color=(r.correct ? "correct" : "warning") font-weight=600
+                                        case none
+                                          text c.card.exampleForm color="correct" font-weight=600
+                                    else
+                                      text (draft == "" ? "______" : draft) color="accent" text-decoration="underline" testId="gap"
+                                    text c.card.exampleLv.slice(c.card.exampleStart + c.card.exampleForm.length)
+                                  else
+                                    text c.card.exampleLv
+                              if c.type == "cloze"
+                                row gap=10 flex-wrap="wrap" align-items="center"
+                                  text c.card.front font-family="Literata, Georgia, serif" font-size="1.125rem" padding="5px 12px" background-color="surface.card" border="1px solid var(--line)" border-radius=10 testId="lemma"
+                                  text c.card.back color="ink.secondary"
+                              if c.type == "cloze" or flipped
+                                text c.card.exampleEn color="ink.secondary" testId="sentence-translation"
+                              if flipped
+                                match checked
+                                  case some(result)
+                                    column gap=14 padding=16 border-radius=18 background-color="surface.card" border="1px solid var(--line)" testId="answer-comparison"
+                                      row align-items="center" justify-content="space-between" gap=8
+                                        text (result.correct ? "Correct" : (draft.trim() == "" ? "Answer revealed" : "Check the highlighted letters")) color=(result.correct ? "correct" : "warning") font="-exact-headline" testId="answer-result"
+                                      row gap=12 align-items="center"
+                                        text "You" width="4rem" font="-exact-footnote" font-weight=600 color="ink.secondary"
+                                        row gap=4 flex-wrap="wrap" flex=1
+                                          for letter in result.letters key=letter.id
+                                            text letter.typed padding="4px 7px" border-radius=6 font-family="Literata, Georgia, serif" font-size="1.25rem" background-color=(letter.correct ? "surface.muted" : "warning.soft") color=(letter.correct ? "ink" : "warning") border=(letter.correct ? "2px solid transparent" : "2px solid var(--warning)") text-decoration=(letter.correct ? "none" : "line-through")
+                                      row gap=12 align-items="center"
+                                        text "Answer" width="4rem" font="-exact-footnote" font-weight=600 color="ink.secondary"
+                                        row gap=4 flex-wrap="wrap" flex=1
+                                          for letter in result.letters key=letter.id
+                                            text letter.expected padding="4px 7px" border-radius=6 font-family="Literata, Georgia, serif" font-size="1.25rem" background-color=(letter.correct ? "surface.muted" : "correct.soft") color=(letter.correct ? "ink" : "correct") border=(letter.correct ? "2px solid transparent" : "2px solid var(--correct)") font-weight=(letter.correct ? 400 : 600)
+                                      if result.explain != ""
+                                        text result.explain font="-exact-subheadline" color="ink.secondary" padding-top=12 border-top="1px solid var(--line)" testId="explain"
+                                        link href=path("note", result.note) testId="explain-note"
+                                          row align-items="center" gap=4
+                                            text "Conditional mood" color="accent" font-weight=600
+                                            image "symbol:forward-chevron"
+                                  case none
+                                    text "Answer revealed"
+                              else
+                                column gap=10
+                                  input value=draft input=editAnswer submit=check placeholder=(c.type == "cloze" ? "Missing word" : "What did you hear?") aria-label="Your answer" font-size="1.25rem" testId="answer-input"
+                                  row gap=4 flex-wrap="wrap" testId="letters"
+                                    for letter in ["ā", "č", "ē", "ģ", "ī", "ķ", "ļ", "ņ", "š", "ū", "ž"] key=letter
+                                      button press=insertLetter(letter) buttonStyle="bordered" min-width=32 min-height=44 testId=`letter-${letter}`
+                                        text letter
+                                  button press=check disabled=pending(checked) buttonStyle="filled" testId="check-answer"
+                                    text (draft.trim() == "" ? "Reveal answer" : "Check")
+                          if c.type == "listen" or c.type == "gap" or c.type == "order"
+                            column flex=1 min-height=0 gap=18 testId="song-card"
+                              row gap=12 align-items="center" padding="8px 14px 8px 8px" border-radius=14 background-color="surface.card" border="1px solid var(--line)"
+                                button press=toggleLine(c.start) aria-label=(linePaused ? "Play line" : "Pause line") buttonStyle="filled" testId="play-line"
+                                  image (linePaused ? "symbol:play" : "symbol:pause")
+                                column flex=1 min-width=0 height=4 border-radius=2 background-color="surface.muted" overflow="hidden"
+                                  column height=4 background-color="accent" width=`${c.end > c.start ? floor(100 * min(1, max(0, lineAt - c.start) / (c.end - c.start))) : 0}%`
+                                button press=slowLine aria-pressed=lineSlow aria-label="Play at 0.75 speed" buttonStyle=(lineSlow ? "bordered-prominent" : "bordered") testId="line-slow"
+                                  text "0.75×"
+                              if c.type == "listen"
+                                column flex=1 align-items="center" justify-content="center" gap=16 testId="listen-card"
+                                  if flipped
+                                    column gap=10 align-items="center" text-align="center" testId="line-reveal"
+                                      text c.lv font-family="Literata, Georgia, serif" font-size="1.75rem" font-weight=500 line-height=1.3 testId="line-lv"
+                                      if c.en != ""
+                                        text c.en color="ink.secondary" font="-exact-headline" testId="line-en"
+                                      if c.literal != ""
+                                        text c.literal color="ink.secondary" font="-exact-subheadline" testId="line-literal"
+                                      if c.note != ""
+                                        text c.note color="ink.secondary" font="-exact-footnote"
+                                      if c.en == ""
+                                        text "No translation for this line." color="ink.secondary" font="-exact-footnote"
+                                  else
+                                    text "What does this line mean? Say it out loud, then reveal." color="ink.secondary" text-align="center" font="-exact-body" testId="listen-prompt"
+                                if not flipped
+                                  button press=check buttonStyle="filled" testId="reveal"
+                                    text "Reveal"
+                              if c.type == "gap"
+                                text font-family="Literata, Georgia, serif" font-size="1.9rem" line-height=1.4 font-weight=500 testId="gap-sentence"
+                                  text c.before
+                                  if flipped
+                                    text c.hidden color=(match checked { case some(r) => (r.correct ? "correct" : "warning"), case none => "correct" }) font-weight=600 testId="gap-answer"
+                                  else
+                                    text "______" color="accent" testId="gap"
+                                  text c.after
+                                if flipped
+                                  column gap=6
+                                    match checked
+                                      case some(r)
+                                        text (r.correct ? "Correct" : `Not quite: ${c.hidden}`) color=(r.correct ? "correct" : "warning") font="-exact-headline" testId="gap-result"
+                                      case none
+                                        text "Answer revealed"
+                                    if c.en != ""
+                                      text c.en color="ink.secondary" testId="line-en"
+                                else
+                                  if typing or c.options.length < 3
+                                    column gap=10
+                                      input value=draft input=editAnswer submit=check placeholder="Missing word" aria-label="Your answer" font-size="1.25rem" testId="answer-input"
+                                      row gap=4 flex-wrap="wrap"
+                                        for letter in ["ā", "č", "ē", "ģ", "ī", "ķ", "ļ", "ņ", "š", "ū", "ž"] key=letter
+                                          button press=insertLetter(letter) buttonStyle="bordered" min-width=32 min-height=44 testId=`letter-${letter}`
+                                            text letter
+                                      button press=check buttonStyle="filled" testId="check-answer"
+                                        text (draft.trim() == "" ? "Reveal answer" : "Check")
+                                  else
+                                    column gap=10
+                                      row gap=10 flex-wrap="wrap"
+                                        for o in c.options key=o
+                                          button press=choose(o) flex="1 1 40%" min-width=0 appearance="none" padding="10px 16px" min-height=44 border-radius=12 background-color="surface.card" border="1px solid var(--line)" testId=`option-${o}`
+                                            text o font-family="Literata, Georgia, serif" font-size="1.25rem"
+                                      button press=typeIt buttonStyle="bordered" testId="type-it"
+                                        text "Type it instead"
+                              if c.type == "order"
+                                column gap=16 testId="order-card"
+                                  text "Put the words in the order you hear them." color="ink.secondary"
+                                  row gap=8 flex-wrap="wrap" align-content="flex-start" min-height=96 padding-bottom=12 border-bottom="1px solid var(--line)" testId="slots"
+                                    for id in placed key=id
+                                      button press=unplace(id) disabled=flipped appearance="none" padding="10px 16px" min-height=44 border-radius=12 background-color="surface.card" border="1px solid var(--line)" testId=`placed-${id}`
+                                        text curTiles.filter(t => t.id == id).map(t => t.text).join("") font-family="Literata, Georgia, serif" font-size="1.25rem"
+                                    for n in curTiles.filter(t => not placed.includes(t.id)) key=n.id
+                                      column width="4.5rem" height="2.75rem" border-radius=10 border="2px dashed var(--line)" aria-hidden=true
+                                  if flipped
+                                    column gap=8 padding=16 border-radius=18 background-color="surface.card" border="1px solid var(--line)" testId="order-result"
+                                      match checked
+                                        case some(r)
+                                          text (r.correct ? "Correct" : "Not quite") color=(r.correct ? "correct" : "warning") font="-exact-headline" testId="order-verdict"
+                                        case none
+                                          text "Answer revealed"
+                                      text c.lv font-family="Literata, Georgia, serif" font-size="1.375rem" testId="line-lv"
+                                      if c.en != ""
+                                        text c.en color="ink.secondary" testId="line-en"
+                                  else
+                                    row gap=8 flex-wrap="wrap" justify-content="center" testId="tiles"
+                                      for t in freeTiles key=t.id
+                                        button press=place(t.id) appearance="none" padding="10px 16px" min-height=44 border-radius=12 background-color="surface.card" border="1px solid var(--line)" testId=`tile-${t.id}`
+                                          text t.text font-family="Literata, Georgia, serif" font-size="1.25rem"
+                                    row gap=10
+                                      button press=clearTiles disabled=(placed.length == 0) buttonStyle="bordered" flex=1 testId="clear-tiles"
+                                        text "Clear"
+                                      button press=check disabled=(freeTiles.length > 0 or pending(checked)) buttonStyle="filled" flex=1 testId="check-order"
+                                        text "Check"
+                          if c.type == "ending"
+                            column flex=1 min-height=0 gap=18 testId="ending-card"
+                              column align-items="center" gap=10 padding-top=8
+                                text c.card.front font-family="Literata, Georgia, serif" font-size="2rem" font-weight=600 text-align="center" testId="lemma"
+                                text c.declension color="ink.secondary" font="-exact-footnote" text-align="center" testId="declension"
+                                text c.prompt color="accent" background-color="accent.soft" padding="7px 14px" border-radius=10 font-weight=600 testId="prompt"
+                              if flipped
+                                match checked
+                                  case some(r)
+                                    column gap=12 testId="ending-result"
+                                      row align-items="center" gap=12 height=60 padding="0 16px" border-radius=16 border=(r.correct ? "2px solid var(--correct)" : "2px solid var(--warning)") background-color=(r.correct ? "correct.soft" : "warning.soft")
+                                        text (r.correct ? draft.trim() : c.expect) font-family="Literata, Georgia, serif" font-size="1.625rem" font-weight=600 flex=1 testId="ending-answer"
+                                        text (r.correct ? "Correct" : "Answer") color=(r.correct ? "correct" : "warning") font-weight=600 testId="answer-result"
+                                      if not r.correct
+                                        column gap=8
+                                          row gap=4 flex-wrap="wrap"
+                                            for letter in r.letters key=letter.id
+                                              text letter.typed padding="4px 7px" border-radius=6 font-family="Literata, Georgia, serif" font-size="1.25rem" background-color=(letter.correct ? "surface.muted" : "warning.soft") color=(letter.correct ? "ink" : "warning") text-decoration=(letter.correct ? "none" : "line-through")
+                                  case none
+                                    text c.expect font-size="1.5rem"
+                                if c.lv != ""
+                                  column gap=6 padding=14 border-radius=16 background-color="surface.card" border="1px solid var(--line)" testId="ending-example"
+                                    text c.lv font-family="Literata, Georgia, serif" font-size="1.1875rem" line-height=1.4
+                                    text c.en color="ink.secondary" font="-exact-subheadline"
+                                if c.grammar != ""
+                                  link href=path("note", c.grammar) testId="grammar-link"
+                                    row align-items="center" gap=4 min-height=44
+                                      text `${c.grammarTitle}: endings and uses` color="accent" font-weight=600
+                                      image "symbol:forward-chevron"
+                              else
+                                column gap=10
+                                  input value=draft input=editAnswer submit=check placeholder="Type the form" aria-label="Your answer" font-size="1.25rem" testId="answer-input"
+                                  row gap=4 flex-wrap="wrap"
+                                    for letter in ["ā", "č", "ē", "ģ", "ī", "ķ", "ļ", "ņ", "š", "ū", "ž"] key=letter
+                                      button press=insertLetter(letter) buttonStyle="bordered" min-width=32 min-height=44 testId=`letter-${letter}`
+                                        text letter
+                                  button press=check disabled=pending(checked) buttonStyle="filled" testId="check-answer"
+                                    text (draft.trim() == "" ? "Reveal answer" : "Check")
+                      case none
+                        if ready
+                          column flex=1 align-items="center" justify-content="center" gap=8 testId="done"
+                            text "Done for today" font="-exact-title1"
+                            text (kindNow == "cloze" or kindNow == "listening" ? "Sentence practice unlocks after learning a word. Listening also needs a sentence recording." : "Nothing else is due here. Come back tomorrow.") color="ink.secondary" text-align="center"
+                            button press=back buttonStyle="filled" testId="finish"
+                              text "Done"
+                        else
+                          column flex=1
+                    if playing != ""
+                      audio playing id="player" autoplay=true display="none" testId="player"
+                    match current
+                      case some(c)
+                        if c.type == "listen" or c.type == "gap" or c.type == "order"
+                          audio c.audio id="line-audio" paused=linePaused timeupdate=lineTicked playbackRate=(lineSlow ? 0.75 : 1) display="none" testId="line-audio"
+                      case none
+                        row display="none"
+                    row gap=8 flex-wrap="wrap" testId="grades" opacity=(flipped ? 1 : 0.35) transition="opacity 150ms ease"
+                      button press=grade("again") flex="1 1 4.5rem" min-width=0 disabled=(not flipped or pending(session)) testId="again" appearance="none" background-color=(match checked { case some(r) => (r.correct ? "surface.card" : "accent.soft"), case none => "surface.card" }) border=(match checked { case some(r) => (r.correct ? "1px solid var(--line)" : "2px solid var(--accent)"), case none => "1px solid var(--line)" }) border-radius=14
+                        column align-items="center" padding=10
+                          text "Again" font="-exact-headline" color="accent"
+                          text (match session { case some(s) => s.again, case none => "" }) font="-exact-caption1" color="ink.secondary" testId="again-interval"
+                      button press=grade("hard") flex="1 1 4.5rem" min-width=0 disabled=(not flipped or pending(session)) testId="hard" appearance="none" background-color="surface.card" border="1px solid var(--line)" border-radius=14
+                        column align-items="center" padding=10
+                          text "Hard" font="-exact-headline" color="ink"
+                          text (match session { case some(s) => s.hard, case none => "" }) font="-exact-caption1" color="ink.secondary" testId="hard-interval"
+                      button press=grade("good") flex="1 1 4.5rem" min-width=0 disabled=(not flipped or pending(session)) testId="good" appearance="none" background-color="ink" border-radius=14
+                        column align-items="center" padding=10
+                          text "Good" font="-exact-headline" color="surface.page"
+                          text (match session { case some(s) => s.good, case none => "" }) font="-exact-caption1" color="surface.page" testId="good-interval"
+                      button press=grade("easy") flex="1 1 4.5rem" min-width=0 disabled=(not flipped or pending(session)) testId="easy" appearance="none" background-color="surface.card" border="1px solid var(--line)" border-radius=14
+                        column align-items="center" padding=10
+                          text "Easy" font="-exact-headline" color="ink"
+                          text (match session { case some(s) => s.easy, case none => "" }) font="-exact-caption1" color="ink.secondary" testId="easy-interval"
+              if e.name == "decks"
+                column navigationKey=`${e.id}` navigationScroll="decks-list" position="absolute" inset=0
+                  header display="flex" align-items="center"
+                    text "Decks" role="heading" aria-level=1 flex=1
+                    button press=openImport aria-label="Add deck" testId="add-deck"
+                      image "symbol:add"
+                  list id="decks-list" appearance="auto" listStyle="inset-grouped" flex=1 min-height=0
+                    section
+                      row
+                        text "New cards a day" flex=1
+                        select value=`${newPerDay}` change=setLimit aria-label="New cards a day" testId="limit"
+                          for n in [5, 10, 15, 20, 30] key=n
+                            option `${n}` value=`${n}`
+                      footer
+                        text "Shared by all decks, sentences, song lines and drills. Cards due for review always come first."
+                    if starter.length > 0
+                      section
+                        header
+                          text "Starter decks"
+                        for d in starter key=d.id
+                          row testId=`deck-${d.id}`
+                            button press=start(d.id) flex=1 display="flex" align-items="center" testId=`study-${d.id}`
+                              column flex=1 min-width=0 align-items="flex-start" gap=2
+                                text d.title font-weight=600
+                                text deckText(counts, d.id, d.cards.length) font-variant-numeric="tabular-nums" font="-exact-footnote" color="ink.secondary" testId=`today-${d.id}`
+                              image "symbol:forward-chevron"
+                    section
+                      header
+                        text "Your decks"
+                      for d in decks key=d.id
+                        row delete=deleteDeck(d.id) testId=`deck-${d.id}`
+                          button press=start(d.id) flex=1 display="flex" align-items="center" testId=`study-${d.id}`
+                            column flex=1 min-width=0 align-items="flex-start" gap=2
+                              text d.title font-weight=600
+                              text deckText(counts, d.id, d.cards.length) font-variant-numeric="tabular-nums" font="-exact-footnote" color="ink.secondary" testId=`today-${d.id}`
+                            image "symbol:forward-chevron"
+                      if decks.length == 0 and not pending(decks)
+                        column align-items="center" gap=8 padding=24 testId="empty"
+                          text "None of your own yet" font="-exact-headline"
+                          text "Add a CSV with a front and a back on each row." color="ink.secondary" text-align="center"
+                          button press=openImport buttonStyle="filled" testId="empty-add"
+                            text "Add a deck"
+              if e.name == "import"
+                column navigationKey=`${e.id}` navigationPresentation="modal" navigationDetent="medium" navigationScroll="import-form" position="absolute" inset=0
+                  header display="flex" align-items="center" justify-content="space-between"
+                    button id="close" press=back aria-label="Cancel" testId="cancel"
+                      image "symbol:close"
+                    text "New Deck" role="heading"
+                    button press=saveDeck buttonStyle="bordered-prominent" aria-label="Save" disabled=(title.trim() == "" or filePath == "") testId="save"
+                      image "symbol:checkmark"
+                  list id="import-form" appearance="auto" listStyle="inset-grouped" flex=1 min-height=0
+                    section
+                      row
+                        input value=title input=editTitle submit=saveDeck placeholder="Title" aria-label="Title" flex=1 min-width=0 testId="title"
+                      row
+                        button press=pickFile testId="choose"
+                          image "symbol:add"
+                          text (fileName == "" ? "Upload CSV" : fileName) testId="file-name"
+                        input type="file" id="csv" testId="csv" change=picked aria-label="Choose a CSV file" display="none"
+                      footer
+                        text (importError != "" and not pending(imported) ? importError : "Rows are front,back, then optionally an example, its translation and a note. A header row is skipped.") testId="hint"
+              if e.name == "songs"
+                column navigationKey=`${e.id}` navigationScroll="songs-scroll" position="absolute" inset=0
+                  header display="flex" align-items="center"
+                    text "Songs" role="heading" aria-level=1 flex=1
+                  scroll id="songs-scroll" flex=1 min-height=0 scrollbar-width="none"
+                    if songs.length == 0 and not pending(songs)
+                      column align-items="center" gap=18 padding="24px 20px" text-align="center" testId="songs-empty"
+                        column width=88 height=88 border-radius=20 border="2px dashed var(--line)" align-items="center" justify-content="center" aria-hidden=true
+                          image "symbol:waveform" color="ink.secondary"
+                        column gap=6
+                          text "Learn Latvian songs line by line" font-family="Literata, Georgia, serif" font-size="1.5rem" font-weight=600
+                          text "Songs are added from your Mac, then bundled into the app." color="ink.secondary"
+                        column gap=12 padding=16 border-radius=18 background-color="surface.card" border="1px solid var(--line)" align-self="stretch" align-items="flex-start" text-align="left"
+                          row gap=12 align-items="flex-start"
+                            text "1" font-weight=700 color="accent"
+                            text "Run tools/song.mjs with a YouTube link or an audio file." flex=1 min-width=0
+                          row gap=12 align-items="flex-start"
+                            text "2" font-weight=700 color="accent"
+                            text "Run tools/songs.mjs to bundle the pack." flex=1 min-width=0
+                          row gap=12 align-items="flex-start"
+                            text "3" font-weight=700 color="accent"
+                            text "Rebuild the app. The lyrics and translations stay exactly as you supplied them." flex=1 min-width=0
+                    else
+                      column padding=16 gap=14 testId="songs"
+                        for s in songs key=s.id
+                          link href=path("song", s.id) testId=`song-${s.id}`
+                            row gap=14 align-items="center" padding=12 border-radius=20 background-color="surface.card" border="1px solid var(--line)"
+                              column width=64 height=64 border-radius=12 align-items="center" justify-content="center" background-color="accent.soft" aria-hidden=true
+                                image "symbol:waveform" color="accent"
+                              column flex=1 min-width=0 gap=6
+                                column gap=1
+                                  text s.title font-family="Literata, Georgia, serif" font-size="1.125rem" font-weight=600
+                                  text (s.year > 0 ? `${s.artist} · ${s.year}` : s.artist) font="-exact-footnote" color="ink.secondary"
+                                column height=4 border-radius=2 background-color="surface.muted" overflow="hidden"
+                                  column height=4 background-color="ink" width=`${s.total == 0 ? 0 : floor(100 * s.learnt / s.total)}%`
+                                row gap=8 align-items="center" flex-wrap="wrap"
+                                  text `${s.learnt} / ${linesText(s.total)}` font="-exact-caption1" color="ink.secondary" font-variant-numeric="tabular-nums" testId=`progress-${s.id}`
+                                  if s.learnt == s.total
+                                    text "Learnt" font="-exact-caption1" font-weight=600 color="correct" background-color="correct.soft" padding="2px 8px" border-radius=999
+                        text "Add a song on your Mac: tools/song.mjs <youtube-url>" color="ink.secondary" font="-exact-footnote" text-align="center"
+              if e.name == "song"
+                column navigationKey=`${e.id}` position="absolute" inset=0 testId="player-screen"
+                  header display="flex" align-items="center"
+                    column flex=1 min-width=0
+                      text (match song { case some(s) => s.title, case none => "" }) role="heading" aria-level=2 font-family="Literata, Georgia, serif" testId="song-title"
+                      text (match song { case some(s) => `${s.artist} · line ${lineIdx + 1} of ${s.total}`, case none => "" }) font="-exact-footnote" color="ink.secondary" testId="song-position"
+                    button press=studySong(songId) aria-label="Study this song" testId="study-song"
+                      image "symbol:chart"
+                  match song
+                    case some(s)
+                      column flex=1 min-height=0 padding="0 20px 12px" gap=12
+                        scroll flex=1 min-height=0 testId="lyrics" scrollbar-width="none"
+                          column gap=22 padding="16px 8px" justify-content="center" min-height="100%"
+                            match first(s.lines.slice(lineIdx - 1, lineIdx))
+                              case some(l)
+                                text l.lv font-family="Literata, Georgia, serif" font-size="1.1875rem" line-height=1.35 color="ink.secondary" testId="prev-line"
+                              case none
+                                row display="none"
+                            match playerLine
+                              case some(l)
+                                column gap=14 testId="current-line"
+                                  row gap=10 align-items="flex-start"
+                                    row flex=1 min-width=0 flex-wrap="wrap" column-gap=10 row-gap=2 testId="line-words"
+                                      for w, i in l.words key=w.id
+                                        button press=openWord(l.id, w.id, w.lemma, w.surface) appearance="none" padding=0 min-height=44 testId=`word-${w.id}` aria-label=`${w.surface}. Open word`
+                                          text w.surface font-family="Literata, Georgia, serif" font-size="2rem" font-weight=500 line-height=1.28 color=(w.timed and at >= w.start and at < w.end ? "accent" : ((w.timed and at >= w.end) or not w.timed or paused ? "ink" : "ink.secondary")) text-decoration=(w.timed and at >= w.start and at < w.end ? "underline" : "none")
+                                  if showEn
+                                    column gap=4 testId="english"
+                                      if l.en == ""
+                                        text "No translation for this line." color="ink.secondary" font="-exact-subheadline"
+                                      else
+                                        text l.en font="-exact-headline" testId="line-en"
+                                        if l.literal != ""
+                                          text l.literal color="ink.secondary" font="-exact-footnote"
+                                  else
+                                    button press=toggleEn buttonStyle="bordered" align-self="flex-start" testId="tap-english"
+                                      image "symbol:translate"
+                                      text "Tap for English"
+                              case none
+                                row display="none"
+                            match first(s.lines.slice(lineIdx + 1, lineIdx + 2))
+                              case some(l)
+                                text l.lv font-family="Literata, Georgia, serif" font-size="1.3125rem" line-height=1.35 color="ink.secondary" testId="next-line"
+                              case none
+                                row display="none"
+                        column gap=14 testId="transport"
+                          column gap=6
+                            input type="range" min=0 max=lastEnd step="any" value=at input=previewSong change=scrubSong aria-label="Song position" aria-valuetext=`${mmss(at)} of ${mmss(lastEnd)}` min-height=44 testId="song-scrubber"
+                            row justify-content="space-between" font-variant-numeric="tabular-nums"
+                              text mmss(at) font="-exact-caption1" color="ink.secondary" testId="time"
+                              text (match playerLine { case some(l) => `this line ${mmss(l.start)}–${mmss(l.end)}`, case none => "" }) font="-exact-caption1" color="ink.secondary" testId="line-window"
+                              text mmss(lastEnd) font="-exact-caption1" color="ink.secondary"
+                          row align-items="center" justify-content="space-between"
+                            button press=toggleLoop aria-pressed=loopLine aria-label="Loop this line" buttonStyle=(loopLine ? "bordered-prominent" : "bordered") testId="loop"
+                              image "symbol:repeat"
+                            button press=goLine(lineIdx - 1) aria-label="Previous line" disabled=(lineIdx == 0) testId="prev"
+                              image "symbol:skip-back-15"
+                            button press=togglePlay aria-label=(paused ? "Play" : "Pause") buttonStyle="filled" testId="play"
+                              image (paused ? "symbol:play" : "symbol:pause")
+                            button press=goLine(lineIdx + 1) aria-label="Next line" disabled=(lineIdx >= s.total - 1) testId="next"
+                              image "symbol:skip-forward-15"
+                            button press=toggleSlow aria-pressed=slow aria-label="Play at 0.75 speed" buttonStyle=(slow ? "bordered-prominent" : "bordered") testId="slow"
+                              text "0.75×"
+                        audio s.audio id="song-audio" paused=paused currentTime=seek timeupdate=songTicked playbackRate=(slow ? 0.75 : 1) display="none" testId="song-audio"
+                    case none
+                      column flex=1 padding=24 align-items="center" justify-content="center"
+                        text "This song is not in the app." color="ink.secondary"
+              if e.name == "wordsheet"
+                column navigationKey=`${e.id}` navigationPresentation="modal" navigationDetent="medium" navigationScroll="word-scroll" position="absolute" inset=0
+                  header display="flex" align-items="center" justify-content="space-between"
+                    button id="close-word" press=back aria-label="Close" testId="close-word"
+                      image "symbol:close"
+                    text "Word" role="heading"
+                    row width=44
+                  scroll id="word-scroll" flex=1 min-height=0 scrollbar-width="none"
+                    match song
+                      case some(s)
+                        match first(s.lines.filter(l => l.id == e.params.line))
+                          case some(l)
+                            match first(l.words.filter(w => w.id == e.params.word))
+                              case some(w)
+                                column padding=20 gap=16 testId="word-sheet"
+                                  column gap=4
+                                    text w.surface font-family="Literata, Georgia, serif" font-size="2.25rem" font-weight=600 testId="word-surface"
+                                    if w.lemma != ""
+                                      text `from ${w.lemma}${w.gloss != "" ? ` · ${w.gloss}` : ""}` color="ink.secondary" testId="word-lemma"
+                                    else
+                                      text "Not glossed yet. Re-gloss this line on your Mac for its lemma and meaning." color="ink.secondary" testId="word-unglossed"
+                                  if w.grammar != ""
+                                    row gap=6 flex-wrap="wrap" testId="word-grammar"
+                                      for g in w.grammar.split(",") key=g
+                                        text g.trim() font="-exact-footnote" font-weight=500 padding="5px 9px" border-radius=8 background-color="surface.muted"
+                                  if info.found
+                                    column gap=6 padding=14 border-radius=16 background-color="surface.card" border="1px solid var(--line)" testId="word-example"
+                                      text `IN YOUR DECKS · ${info.deck}`.toUpperCase() font="-exact-caption2" font-weight=600 color="ink.secondary"
+                                      text info.back font-weight=600
+                                      if info.exampleLv != ""
+                                        text info.exampleLv font-family="Literata, Georgia, serif" font-size="1.125rem" line-height=1.4
+                                        text info.exampleEn color="ink.secondary" font="-exact-subheadline"
+                                      row gap=8
+                                        if info.wordAudio != ""
+                                          button press=say(info.wordAudio) buttonStyle="bordered" testId="say-word"
+                                            image "symbol:speaker"
+                                            text "Word"
+                                        if info.sentenceAudio != ""
+                                          button press=say(info.sentenceAudio) buttonStyle="bordered" testId="say-sentence"
+                                            image "symbol:speaker"
+                                            text "Sentence"
+                                  column gap=8
+                                    if addedOk
+                                      text "Added to Song words" color="correct" font-weight=600 text-align="center" testId="added"
+                                    else if info.found
+                                      text `${w.lemma != "" ? w.lemma : w.surface} is already in your decks.` color="ink.secondary" testId="in-decks"
+                                    else
+                                      button press=addToDeck(l.id, w.id) disabled=pending(added) buttonStyle="filled" testId="add-to-deck"
+                                        image "symbol:add"
+                                        text `Add ${w.lemma != "" ? w.lemma : w.surface} to deck`
+                                      text (addError != "" ? addError : "Not in your decks yet · goes to “Song words”") color=(addError != "" ? "warning" : "ink.secondary") font="-exact-footnote" text-align="center" testId="add-note"
+                                  if playing != ""
+                                    audio playing id="player" autoplay=true display="none" testId="word-player"
+                              case none
+                                text "That word is no longer in the line." padding=20
+                          case none
+                            text "That line is no longer in the song." padding=20
+                      case none
+                        text "That song is not in the app." padding=20
+              if e.name == "grammar"
+                column navigationKey=`${e.id}` navigationScroll="grammar-list" position="absolute" inset=0
+                  header display="flex" align-items="center"
+                    text "Grammar" role="heading" aria-level=1 flex=1
+                  list id="grammar-list" appearance="auto" listStyle="inset-grouped" flex=1 min-height=0
+                    section
+                      row
+                        button press=startEndings flex=1 display="flex" align-items="center" testId="start-endings"
+                          column flex=1 min-width=0 align-items="flex-start" gap=2
+                            text "Practise endings" font-weight=600
+                            text "Cases and verb forms of words you have learnt" font="-exact-footnote" color="ink.secondary"
+                          image "symbol:forward-chevron"
+                    section
+                      header
+                        text "Cases"
+                      for n in grammar.filter(x => x.group == "cases") key=n.id
+                        row testId=`note-${n.id}`
+                          link href=path("note", n.id) flex=1 display="flex" align-items="center" testId=`open-${n.id}`
+                            column flex=1 min-width=0 gap=2
+                              text n.title font-weight=600
+                              text n.sub font="-exact-footnote" color="ink.secondary"
+                            image "symbol:forward-chevron"
+                    section
+                      header
+                        text "Verbs"
+                      for n in grammar.filter(x => x.group == "verbs") key=n.id
+                        row testId=`note-${n.id}`
+                          link href=path("note", n.id) flex=1 display="flex" align-items="center" testId=`open-${n.id}`
+                            column flex=1 min-width=0 gap=2
+                              text n.title font-weight=600
+                              text n.sub font="-exact-footnote" color="ink.secondary"
+                            image "symbol:forward-chevron"
+              if e.name == "note"
+                column navigationKey=`${e.id}` navigationScroll="note-scroll" position="absolute" inset=0
+                  header display="flex" align-items="center"
+                    text (match first(grammar.filter(x => x.id == e.params.id)) { case some(n) => n.title, case none => "" }) role="heading" aria-level=2 flex=1 font-family="Literata, Georgia, serif" testId="note-title"
+                  scroll id="note-scroll" flex=1 min-height=0 scrollbar-width="none"
+                    match first(grammar.filter(x => x.id == e.params.id))
+                      case some(n)
+                        column padding="6px 20px 24px" gap=20 testId="note"
+                          text n.sub font-family="Literata, Georgia, serif" font-size="1.0625rem" color="ink.secondary"
+                          column gap=8
+                            text "WHAT IT’S FOR" font="-exact-caption1" font-weight=600 color="ink.secondary"
+                            for para in n.about key=para
+                              text para line-height=1.5
+                          column gap=8
+                            text (n.group == "cases" ? "ENDINGS BY DECLENSION" : "FORMS") font="-exact-caption1" font-weight=600 color="ink.secondary"
+                            column border-radius=16 background-color="surface.card" border="1px solid var(--line)" overflow-x="auto" scrollbar-width="none"
+                              table testId="note-table"
+                                thead
+                                  tr
+                                    for h in n.head key=h
+                                      th scope="col" padding="10px 12px" text-align="left" font="-exact-footnote" color="ink.secondary"
+                                        text h
+                                tbody
+                                  for r in n.rows key=r.id
+                                    tr
+                                      for c, ci in r.cells key=c.id
+                                        td padding="10px 12px" font-family=(ci == 0 ? "inherit" : "Literata, Georgia, serif")
+                                          text
+                                            text c.stem
+                                            text c.end color="accent" font-weight=700
+                          column gap=8
+                            text "EXAMPLES" font="-exact-caption1" font-weight=600 color="ink.secondary"
+                            for x in n.examples key=x.en
+                              column gap=2 padding="8px 0"
+                                text font-family="Literata, Georgia, serif" font-size="1.125rem"
+                                  text x.before
+                                  text x.hit color="accent" font-weight=700
+                                  text x.after
+                                text x.en color="ink.secondary" font="-exact-subheadline"
+                      case none
+                        text "That note does not exist." padding=20
+      row role="tablist" testId="tabs"
+        button role="tab" aria-controls="panel-today" aria-selected=(nav.tab == "today") press=pick("today") testId="tab-today" flex=1
+          image "symbol:calendar"
+          text "Today"
+        button role="tab" aria-controls="panel-decks" aria-selected=(nav.tab == "decks") press=pick("decks") testId="tab-decks" flex=1
+          image "symbol:layers"
+          text "Decks"
+        button role="tab" aria-controls="panel-songs" aria-selected=(nav.tab == "songs") press=pick("songs") testId="tab-songs" flex=1
+          image "symbol:waveform"
+          text "Songs"
+        button role="tab" aria-controls="panel-grammar" aria-selected=(nav.tab == "grammar") press=pick("grammar") testId="tab-grammar" flex=1
+          image "symbol:book"
+          text "Grammar"

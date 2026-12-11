@@ -1,0 +1,17 @@
+forma latvian
+
+theme
+  surface.page = light-dark(#F4F5F7, #111214)
+  surface.card = light-dark(#FFFFFF, #1B1C1F)
+  surface.muted = light-dark(#ECEEF1, #25272B)
+  line = light-dark(#DDE0E5, #313338)
+  ink = light-dark(#16171A, #EDEEF0)
+  ink.secondary = light-dark(#50555F, #A9ADB5)
+  accent = light-dark(#A3273A, #F08C97)
+  AccentColor = light-dark(#A3273A, #C8485B)
+  accent.soft = light-dark(#F6E4E6, #3B1F24)
+  accent.ink = light-dark(#FFFFFF, #1A0A0D)
+  correct = light-dark(#1B7446, #6FD39C)
+  correct.soft = light-dark(#E2F2E8, #17301F)
+  warning = light-dark(#9A4507, #F3A867)
+  warning.soft = light-dark(#FBEADB, #36261A)

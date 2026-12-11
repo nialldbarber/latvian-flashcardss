@@ -1,0 +1,2301 @@
+deck,front,back,hint,gender,audio_id
+adjectives,jauns,new,,,c_758
+adjectives,vecs,old,not new,,c_757
+adjectives,maz,few,,,c_752
+adjectives,daudz,many,,,c_751
+adjectives,nepareizs,wrong,,,c_750
+adjectives,pareizs,correct,,,c_749
+adjectives,slikts,bad,,,c_772
+adjectives,labs,good,,,c_771
+adjectives,laimīgs,happy,,,c_764
+adjectives,īss,short,length,,c_793
+adjectives,garš,long,,,c_792
+adjectives,mazs,small,,,c_791
+adjectives,liels,big,,,c_790
+adjectives,skaists,beautiful,,,c_862
+adjectives,jauns,young,,,c_853
+adjectives,vecs,old,not young,,c_852
+adjectives,balts,white,,,c_744
+adjectives,melns,black,,,c_742
+adjectives,sarkans,red,,,c_741
+adjectives,zils,blue,,,c_733
+adjectives,zaļš,green,,,c_737
+adjectives,dzeltens,yellow,,,c_735
+adjectives,lēns,slow,,,c_762
+adjectives,ātrs,quick,,,c_761
+adjectives,smieklīgs,funny,,,c_759
+adjectives,negodīgs,unfair,,,c_756
+adjectives,godīgs,fair,,,c_755
+adjectives,sarežģīts,difficult,,,c_748
+adjectives,viegls,easy,,,c_747
+adjectives,bagāts,rich,,,c_746
+adjectives,nabags,poor,,,c_745
+adjectives,stiprs,strong,,,c_778
+adjectives,vājš,weak,,,c_777
+adjectives,drošs,safe,adjective,,c_776
+adjectives,noguris,tired,,,c_775
+adjectives,lepns,proud,,,c_773
+adjectives,paēdis,full,from eating,,c_770
+adjectives,slims,sick,,,c_766
+adjectives,vesels,healthy,,,c_765
+adjectives,dusmīgs,angry,,,c_763
+adjectives,zems,low,,,c_795
+adjectives,augsts,high,,,c_794
+adjectives,salds,sweet,,,c_829
+adjectives,skābs,sour,,,c_828
+adjectives,mīksts,soft,,,c_822
+adjectives,ciets,hard,,,c_821
+adjectives,piemīlīgs,cute,,,c_874
+adjectives,dumjš,stupid,,,c_873
+adjectives,traks,crazy,,,c_864
+adjectives,aizņemts,busy,,,c_857
+adjectives,garš,tall,,,c_840
+adjectives,īss,short,height,,c_839
+adjectives,noraizējies,worried,,,c_837
+adjectives,pārsteigts,surprised,,,c_838
+adjectives,pieklājīgs,well-behaved,,,c_835
+adjectives,ļauns,evil,,,c_834
+adjectives,gudrs,clever,,,c_833
+adjectives,auksts,cold,adjective,,c_881
+adjectives,karsts,hot,temperature,,c_880
+adjectives,oranžs,orange,colour,,c_739
+adjectives,pelēks,grey,,,c_736
+adjectives,brūns,brown,,,c_734
+adjectives,rozā,pink,,,c_740
+adjectives,garlaicīgs,boring,,,c_760
+adjectives,smags,heavy,,,c_754
+adjectives,viegls,light,weight,,c_753
+adjectives,vientuļš,lonely,,,c_774
+adjectives,izsalcis,hungry,,,c_768
+adjectives,izslāpis,thirsty,,,c_769
+adjectives,bēdīgs,sad,,,c_767
+adjectives,stāvs,steep,,,c_787
+adjectives,plakans,flat,,,c_786
+adjectives,šaurs,narrow,,,c_782
+adjectives,plašs,broad,,,c_781
+adjectives,dziļš,deep,,,c_780
+adjectives,sekls,shallow,,,c_779
+adjectives,milzīgs,huge,,,c_783
+adjectives,netīrs,dirty,,,c_826
+adjectives,tīrs,clean,,,c_825
+adjectives,pilns,full,not empty,,c_820
+adjectives,tukšs,empty,,,c_819
+adjectives,dārgs,expensive,,,c_818
+adjectives,lēts,cheap,,,c_817
+adjectives,seksīgs,sexy,,,c_872
+adjectives,slinks,lazy,,,c_871
+adjectives,drosmīgs,brave,,,c_869
+adjectives,devīgs,generous,,,c_868
+adjectives,slapjš,wet,,,c_875
+adjectives,sauss,dry,,,c_876
+adjectives,skaļš,loud,,,c_882
+adjectives,mierīgs,quiet,,,c_883
+adjectives,saulains,sunny,,,c_889
+adjectives,lietains,rainy,,,c_888
+adjectives,miglains,foggy,,,c_887
+adjectives,mākoņains,cloudy,,,c_885
+animals,cūka,pig,,F,c_198
+animals,govs,cow,,F,c_86
+animals,zirgs,horse,,M,c_85
+animals,suns,dog,,M,c_79
+animals,aita,sheep,,F,c_33
+animals,pērtiķis,monkey,,M,c_28
+animals,kaķis,cat,,M,c_21
+animals,lācis,bear,,M,c_3
+animals,vista,chicken,animal,F,c_891
+animals,pīle,duck,,F,c_41
+animals,tauriņš,butterfly,,M,c_106
+animals,bite,bee,,F,c_52
+animals,zivs,fish,animal,F,c_1053
+animals,zirneklis,spider,,M,c_116
+animals,čūska,snake,,F,c_75
+animals,tīģeris,tiger,,M,c_92
+animals,pele,mouse,animal,F,c_192
+animals,trusis,rabbit,,M,c_89
+animals,lauva,lion,,F,c_25
+animals,ēzelis,donkey,,M,c_2
+animals,zilonis,elephant,,M,c_9
+animals,balodis,pigeon,,M,c_100
+animals,vabole,bug,,F,c_103
+animals,ods,mosquito,,M,c_58
+animals,muša,fly,,F,c_53
+animals,skudra,ant,,F,c_51
+animals,valis,whale,,M,c_111
+animals,haizivs,shark,,F,c_67
+animals,delfīns,dolphin,,M,c_60
+animals,gliemezis,snail,,M,c_115
+animals,varde,frog,,F,c_81
+animals,panda,panda,,F,c_88
+animals,polārlācis,polar bear,,M,c_80
+animals,vilks,wolf,,M,c_39
+animals,koala,koala,,F,c_22
+animals,ķengurs,kangaroo,,M,c_20
+animals,žirafe,giraffe,,F,c_16
+animals,lapsa,fox,,F,c_13
+animals,nīlzirgs,hippo,,M,c_84
+animals,sikspārnis,bat,,M,c_12
+animals,krauklis,raven,,M,c_50
+animals,gulbis,swan,,M,c_99
+animals,kaija,seagull,,F,c_97
+animals,pūce,owl,,F,c_96
+animals,pingvīns,penguin,,M,c_49
+animals,papagailis,parrot,,M,c_46
+animals,kāpurs,caterpillar,,M,c_59
+animals,spāre,dragonfly,,F,c_56
+animals,kalmārs,squid,,M,c_205
+animals,astoņkājis,octopus,,M,c_193
+animals,jūraszirdziņš,sea horse,,M,c_203
+animals,ronis,seal,,M,c_65
+animals,medūza,jellyfish,,F,c_64
+animals,krabis,crab,,M,c_62
+animals,dinozaurs,dinosaur,,M,c_78
+animals,sauszemes bruņurupucis,tortoise,,M,c_74
+animals,krokodils,crocodile,,M,c_72
+basics,es,I,,,c_3621
+basics,tu,you,singular,,c_3622
+basics,viņš,he,,,c_3623
+basics,viņa,she,,,c_3624
+basics,tas,it,,,c_3625
+basics,mēs,we,,,c_3626
+basics,jūs,you,plural,,c_3627
+basics,viņi / viņas,they,,,c_3628
+basics,kas,what,,,c_3697
+basics,kas,who,,,c_3695
+basics,kur,where,,,c_3696
+basics,kāpēc,why,,,c_3698
+basics,kā,how,,,c_3699
+basics,kurš,which,,,c_3700
+basics,kad,when,,,c_3791
+basics,tad,then,,,c_3659
+basics,ja,if,,,c_3656
+basics,tiešām,really,,,c_3655
+basics,bet,but,,,c_3652
+basics,jo,because,,,c_3651
+basics,ne,not,,,c_3647
+basics,šis,this,,,c_3646
+basics,tas,that,,,c_3645
+basics,viss,all,,,c_3643
+basics,vai,or,,,c_3641
+basics,un,and,,,c_3640
+basics,šeit,here,,,c_807
+basics,tur,there,,,c_808
+basics,kreisais,left,,,c_796
+basics,labais,right,,,c_797
+basics,tagad,now,,,c_1659
+basics,pēcpusdiena,afternoon,,F,c_1658
+basics,rīts,morning,9:00-11:00,M,c_1657
+basics,nakts,night,,F,c_1656
+basics,rīts,morning,6:00-9:00,M,c_1655
+basics,vakars,evening,,M,c_1654
+basics,pusdienlaiks,noon,,M,c_1653
+basics,pusnakts,midnight,,F,c_1632
+basics,stunda,hour,,F,c_1635
+basics,minūte,minute,,F,c_1634
+basics,sekunde,second,time,F,c_1633
+basics,diena,day,,F,c_1660
+basics,nedēļa,week,,F,c_1661
+basics,mēnesis,month,,M,c_1662
+basics,gads,year,,M,c_1663
+basics,vakar,yesterday,,,c_1701
+basics,šodien,today,,,c_1702
+basics,rīt,tomorrow,,,c_1703
+basics,pirmdiena,Monday,,F,c_3796
+basics,otrdiena,Tuesday,,F,c_3797
+basics,trešdiena,Wednesday,,F,c_3798
+basics,ceturtdiena,Thursday,,F,c_3799
+basics,piektdiena,Friday,,F,c_3800
+basics,sestdiena,Saturday,,F,c_3801
+basics,svētdiena,Sunday,,F,c_3802
+basics,sieviete,woman,,F,c_2829
+basics,vīrietis,man,,M,c_2828
+basics,mīlestība,love,,F,c_1766
+basics,draugs,boyfriend,,M,c_1765
+basics,draudzene,girlfriend,,F,c_1764
+basics,draugs,friend,,M,c_1763
+basics,skūpsts,kiss,,M,c_1776
+basics,sekss,sex,,M,c_1774
+basics,bērns,child,,M,c_1758
+basics,meitene,girl,,F,c_2831
+basics,zēns,boy,,M,c_2830
+basics,mamma,mum,,F,c_3761
+basics,tētis,dad,,M,c_3760
+basics,māte,mother,,F,c_1715
+basics,tēvs,father,,M,c_1714
+basics,vecāki,parents,,M,c_1742
+basics,dēls,son,,M,c_1731
+basics,meita,daughter,,F,c_1730
+basics,mazā māsa,little sister,,F,c_1727
+basics,mazais brālis,little brother,,M,c_1725
+basics,vecākā māsa,big sister,,F,c_1726
+basics,vecākais brālis,big brother,,M,c_1724
+basics,vīrs,husband,,M,c_1737
+basics,sieva,wife,,F,c_1736
+basics,katrs,every,,,c_3664
+basics,vienmēr,always,,,c_3663
+basics,īstenībā,actually,,,c_3660
+basics,atkal,again,,,c_3654
+basics,jau,already,,,c_3653
+basics,mazāk,less,,,c_3650
+basics,visvairāk,most,,,c_3649
+basics,vairāk,more,,,c_3648
+basics,neviens,none,,,c_3644
+basics,ļoti,very,,,c_3642
+basics,ārā,outside,,,c_810
+basics,iekšā,inside,,,c_809
+basics,tālu,far,,,c_806
+basics,tuvu,close,,,c_805
+basics,zem,below,,,c_804
+basics,virs,above,,,c_803
+basics,blakus,beside,,,c_802
+basics,priekša,front,,,c_801
+basics,atpakaļ,back,position,,c_800
+basics,visi,everybody,,,c_3637
+basics,kopā,together,,,c_3638
+basics,citi,other,,,c_3639
+basics,pavasaris,spring,,M,c_1693
+basics,vasara,summer,,F,c_1694
+basics,rudens,autumn,,M,c_1695
+basics,ziema,winter,,F,c_1696
+basics,janvāris,January,,M,c_1681
+basics,februāris,February,,M,c_1682
+basics,marts,March,,M,c_1683
+basics,aprīlis,April,,M,c_1684
+basics,maijs,May,,M,c_1685
+basics,jūnijs,June,,M,c_1686
+basics,jūlijs,July,,M,c_1687
+basics,augusts,August,,M,c_1688
+basics,septembris,September,,M,c_1689
+basics,oktobris,October,,M,c_1690
+basics,novembris,November,,M,c_1691
+basics,decembris,December,,M,c_1692
+basics,ziemeļi,north,,,c_812
+basics,austrumi,east,,,c_811
+basics,dienvidi,south,,,c_813
+basics,rietumi,west,,,c_814
+basics,bieži,often,,,c_3662
+basics,nekavējoties,immediately,,,c_3661
+basics,pēkšņi,suddenly,,,c_3658
+basics,lai gan,although,,,c_3657
+body,galva,head,,F,c_621
+body,deguns,nose,,M,c_645
+body,mats,hair,,M,c_643
+body,mute,mouth,,F,c_641
+body,auss,ear,,F,c_638
+body,acs,eye,,F,c_607
+body,plauksta,hand,,F,c_619
+body,pēda,foot,,F,c_618
+body,sirds,heart,,F,c_710
+body,smadzenes,brain,,F,c_633
+body,kakls,neck,,M,c_628
+body,dibens,bottom,,M,c_650
+body,plecs,shoulder,,M,c_625
+body,celis,knee,,M,c_620
+body,kāja,leg,,F,c_613
+body,roka,arm,,F,c_611
+body,vēders,belly,,M,c_614
+body,krūts,bosom,,F,c_615
+body,mugura,back,part of body,F,c_653
+body,zobs,tooth,,M,c_649
+body,mēle,tongue,,F,c_646
+body,lūpas,lip,,F,c_644
+body,pirksts,finger,,M,c_890
+body,kājas pirksts,toe,,M,c_663
+body,kuņģis,stomach,,M,c_714
+body,plauša,lung,,F,c_713
+body,aknas,liver,,F,c_711
+body,nervs,nerve,,M,c_704
+body,niere,kidney,,F,c_702
+body,zarna,intestine,,F,c_696
+body,piere,forehead,,F,c_640
+body,zods,chin,,M,c_636
+body,vaigs,cheek,,M,c_635
+body,bārda,beard,,F,c_634
+body,īkšķis,thumb,,M,c_670
+body,mazais pirkstiņš,little finger,,M,c_669
+body,zeltnesis,ring finger,,M,c_668
+body,vidējais pirksts,middle finger,,M,c_667
+body,rādītājpirksts,index finger,,M,c_666
+body,nags,fingernail,,M,c_659
+body,papēdis,heel,,M,c_657
+body,mugurkauls,spine,,M,c_691
+body,muskulis,muscle,,M,c_685
+body,kauls,bone,part of body,M,c_683
+body,skelets,skeleton,,M,c_678
+body,riba,rib,,F,c_675
+body,skriemelis,vertebra,,M,c_672
+body,urīnpūslis,bladder,,M,c_701
+body,vēna,vein,,F,c_700
+body,artērija,artery,,F,c_699
+body,maksts,vagina,,F,c_730
+body,sperma,sperm,,F,c_726
+body,dzimumloceklis,penis,,M,c_719
+body,sēklinieks,testicle,,M,c_718
+business,nauda,money,,F,c_3471
+business,birojs,office,,M,c_3241
+business,stress,stress,,M,c_3255
+business,apdrošināšana,insurance,,F,c_3246
+business,personāls,staff,,M,c_3242
+business,nodaļa,department,,F,c_3247
+business,alga,salary,,F,c_3243
+business,adrese,address,,F,c_3265
+business,vēstule,letter,post,F,c_3262
+business,telefona numurs,telephone number,,M,c_3442
+business,url,url,,M,c_3429
+business,e-pasta adrese,e-mail address,,F,c_3428
+business,tīmekļa vietne,website,,F,c_3427
+business,e-pasts,e-mail,,M,c_3425
+business,paraksts,signature,,M,c_3487
+business,zaudējumi,loss,,M,c_3545
+business,peļņa,profit,,F,c_3544
+business,klients,customer,,M,c_3464
+business,summa,amount,,F,c_3461
+business,kredītkarte,credit card,,F,c_3457
+business,parole,password,,F,c_3459
+business,bankomāts,cash machine,,M,c_3473
+business,nodoklis,tax,,M,c_3260
+business,sapulču telpa,meeting room,,F,c_3259
+business,vizītkarte,business card,,F,c_3256
+business,IT,IT,,F,c_3254
+business,personāla nodaļa,human resources,,F,c_3252
+business,juridiskā nodaļa,legal department,,F,c_3251
+business,grāmatvedība,accounting,,F,c_3250
+business,mārketings,marketing,,M,c_3249
+business,pārdošana,sales,,F,c_3248
+business,kolēģis,colleague,,M,c_3240
+business,darba devējs,employer,,M,c_3239
+business,darbinieks,employee,,M,c_3238
+business,piezīme,note,information,F,c_3283
+business,prezentācija,presentation,,F,c_3282
+business,mape,folder,physical,F,c_3279
+business,zīmogs,rubber stamp,,M,c_3277
+business,projektors,projector,,M,c_3276
+business,paka,parcel,,F,c_3269
+business,pastmarka,stamp,,F,c_3264
+business,aploksne,envelope,,F,c_3263
+business,pārlūkprogramma,browser,,F,c_3424
+business,investīcija,investment,,F,c_3484
+business,birža,stock exchange,,F,c_3483
+business,banknote,note,money,F,c_3470
+business,monēta,coin,,F,c_3469
+business,procenti,interest,,M,c_3467
+business,aizdevums,loan,,M,c_3466
+business,konta numurs,account number,,M,c_3460
+business,bankas konts,bank account,,M,c_3458
+city,slimnīca,hospital,,F,c_2923
+city,skola,school,,F,c_2927
+city,māja,house,,F,c_2987
+city,rēķins,bill,,M,c_2920
+city,tirgus,market,,M,c_2902
+city,lielveikals,supermarket,,M,c_2898
+city,dzīvoklis,apartment,,M,c_2984
+city,universitāte,university,,F,c_2928
+city,ferma,farm,,F,c_2926
+city,baznīca,church,,F,c_2930
+city,restorāns,restaurant,,M,c_2951
+city,bārs,bar,,M,c_2950
+city,sporta zāle,gym,,F,c_2947
+city,parks,park,,M,c_2944
+city,tualete,toilet,public,F,c_2956
+city,karte,map,,F,c_2959
+city,ātrā palīdzība,ambulance,,F,c_3046
+city,policija,police,,F,c_3047
+city,ugunsdzēsēji,firefighters,,M,c_3777
+city,valsts,country,,F,c_3070
+city,priekšpilsēta,suburb,,F,c_3077
+city,ciems,village,,M,c_3078
+city,garantija,warranty,,F,c_2921
+city,iepirkšanās centrs,shopping mall,,M,c_2899
+city,aptieka,pharmacy,,F,c_2894
+city,debesskrāpis,skyscraper,,M,c_2985
+city,pils,castle,,F,c_2961
+city,vēstniecība,embassy,,F,c_2936
+city,sinagoga,synagogue,,F,c_2935
+city,templis,temple,,M,c_2934
+city,rūpnīca,factory,,F,c_2933
+city,mošeja,mosque,,F,c_2931
+city,rātsnams,town hall,,M,c_2924
+city,pasts,post office,,M,c_2922
+city,strūklaka,fountain,,F,c_2953
+city,nakts klubs,night club,,M,c_2952
+city,sols,bench,,M,c_2945
+city,golfa laukums,golf course,,M,c_2941
+city,futbola stadions,football stadium,,M,c_2940
+city,peldbaseins,swimming pool,building,M,c_2939
+city,tenisa korts,tennis court,,M,c_2938
+city,tūrisma informācija,tourist information,,F,c_2968
+city,kazino,casino,,M,c_2967
+city,mākslas galerija,art gallery,,F,c_2966
+city,muzejs,museum,,M,c_2964
+city,nacionālais parks,national park,,M,c_2963
+city,suvenīrs,souvenir,,M,c_2958
+city,akvārijs,aquarium,,M,c_3040
+city,ūdens slidkalniņš,water slide,,M,c_3039
+city,amerikāņu kalniņi,roller coaster,,M,c_3038
+city,akvaparks,water park,,M,c_3037
+city,zoo dārzs,zoo,,M,c_3034
+city,rotaļu laukums,playground,,M,c_3033
+city,avārijas izeja,emergency exit,in building,F,c_3054
+city,ugunsgrēka trauksme,fire alarm,,F,c_3051
+city,ugunsdzēšamais aparāts,fire extinguisher,,M,c_3049
+city,policijas iecirknis,police station,,M,c_3048
+city,štats,state,,M,c_3076
+city,reģions,region,,M,c_3074
+city,galvaspilsēta,capital,,F,c_3069
+countries,Eiropa,Europe,,F,k_15
+countries,Āzija,Asia,,F,k_16
+countries,Amerika,America,,F,k_17
+countries,Āfrika,Africa,,F,k_18
+countries,Apvienotā Karaliste,United Kingdom,,F,c_283
+countries,Spānija,Spain,,F,c_280
+countries,Šveice,Switzerland,,F,c_276
+countries,Itālija,Italy,,F,c_257
+countries,Francija,France,,F,c_252
+countries,Vācija,Germany,,F,c_248
+countries,Taizeme,Thailand,,F,c_334
+countries,Singapūra,Singapore,,F,c_328
+countries,Krievija,Russia,,F,c_326
+countries,Japāna,Japan,,F,c_304
+countries,Izraēla,Israel,,F,c_303
+countries,Indija,India,,F,c_299
+countries,Ķīna,China,,F,c_296
+countries,Amerikas Savienotās Valstis,The United States of America,,F,c_378
+countries,Meksika,Mexico,,F,c_365
+countries,Kanāda,Canada,,F,c_362
+countries,Čīle,Chile,,F,c_348
+countries,Brazīlija,Brazil,,F,c_346
+countries,Argentīna,Argentina,,F,c_340
+countries,Dienvidāfrika,South Africa,,F,c_425
+countries,Nigērija,Nigeria,,F,c_414
+countries,Maroka,Morocco,,F,c_409
+countries,Lībija,Libya,,F,c_404
+countries,Kenija,Kenya,,F,c_400
+countries,Alžīrija,Algeria,,F,c_382
+countries,Ēģipte,Egypt,,F,c_380
+countries,Jaunzēlande,New Zealand,,F,c_444
+countries,Austrālija,Australia,,F,c_435
+devices,telefons,telephone,,M,c_3419
+devices,televizors,TV set,,M,c_1140
+devices,fotoaparāts,camera,,M,c_3553
+devices,radio,radio,,M,c_3549
+devices,ventilators,fan,,M,c_1163
+devices,gaisa kondicionieris,air conditioner,,M,c_1160
+devices,kafijas automāts,coffee machine,,M,c_1159
+devices,tosteris,toaster,,M,c_1155
+devices,putekļu sūcējs,vacuum cleaner,,M,c_1158
+devices,fēns,hairdryer,,M,c_1156
+devices,tējkanna,kettle,,F,c_1152
+devices,trauku mazgājamā mašīna,dishwasher,,F,c_1151
+devices,plīts,cooker,,F,c_1149
+devices,cepeškrāsns,oven,,F,c_1148
+devices,mikroviļņu krāsns,microwave,,F,c_1147
+devices,ledusskapis,fridge,,M,c_1145
+devices,veļas mašīna,washing machine,,F,c_1144
+devices,tālvadības pults,remote control,,M,c_1116
+devices,austiņas,earphone,,F,c_3416
+devices,pele,mouse,computer,F,c_3415
+devices,tastatūra,keyboard,computer,F,c_3414
+devices,cietais disks,hard drive,,M,c_3411
+devices,USB zibatmiņa,USB stick,,F,c_3410
+devices,skeneris,scanner,,M,c_3409
+devices,printeris,printer,,M,c_3408
+devices,ekrāns,screen,computer,M,c_3407
+devices,klēpjdators,laptop,,M,c_3406
+devices,robots,robot,,M,c_3566
+devices,skaļrunis,loudspeaker,,M,c_3551
+f_1-50,es,I,,,c_3621
+f_1-50,tu,you,singular,,c_3622
+f_1-50,viņš,he,,,c_3623
+f_1-50,viņa,she,,,c_3624
+f_1-50,tas,it,,,c_3625
+f_1-50,mēs,we,,,c_3626
+f_1-50,jūs,you,plural,,c_3627
+f_1-50,viņi / viņas,they,,,c_3628
+f_1-50,kas,what,,,c_3697
+f_1-50,kas,who,,,c_3695
+f_1-50,kur,where,,,c_3696
+f_1-50,kāpēc,why,,,c_3698
+f_1-50,kā,how,,,c_3699
+f_1-50,kurš,which,,,c_3700
+f_1-50,kad,when,,,c_3791
+f_1-50,tad,then,,,c_3659
+f_1-50,ja,if,,,c_3656
+f_1-50,tiešām,really,,,c_3655
+f_1-50,bet,but,,,c_3652
+f_1-50,jo,because,,,c_3651
+f_1-50,ne,not,,,c_3647
+f_1-50,šis,this,,,c_3646
+f_1-50,Man vajag šo,I need this,,,c_3714
+f_1-50,Cik tas maksā?,How much is this?,,,c_3693
+f_1-50,tas,that,,,c_3645
+f_1-50,viss,all,,,c_3643
+f_1-50,vai,or,,,c_3641
+f_1-50,un,and,,,c_3640
+f_1-50,zināt,to know,,,c_902
+f_1-50,Es zinu,I know,,,c_3750
+f_1-50,Es nezinu,I don't know,,,c_3751
+f_1-50,domāt,to think,,,c_896
+f_1-50,nākt,to come,,,c_895
+f_1-50,likt,to put,,,c_917
+f_1-50,ņemt,to take,,,c_916
+f_1-50,atrast,to find,,,c_910
+f_1-50,klausīties,to listen,,,c_941
+f_1-50,strādāt,to work,,,c_940
+f_1-50,runāt,to talk,,,c_938
+f_1-50,dot,to give,somebody something,,c_966
+f_1-50,patikt,to like,,,c_965
+f_1-50,palīdzēt,to help,,,c_962
+f_1-50,mīlēt,to love,,,c_961
+f_1-50,zvanīt,to call,,,c_1005
+f_1-50,gaidīt,to wait,,,c_1035
+f_1-50,Tu man patīc,I like you,,,c_3715
+f_1-50,Man tas nepatīk,I don't like this,,,c_3716
+f_1-50,Vai tu mani mīli?,Do you love me?,,,c_3694
+f_1-50,Es mīlu tevi,I love you,,,c_3732
+f_1-50,nulle,0,,,c_454
+f_101-150,atā,bye bye,,,c_3676
+f_101-150,uz redzēšanos,good bye,,,c_3675
+f_101-150,atvainojiet,excuse me,,,c_3674
+f_101-150,piedod,sorry,,,c_3673
+f_101-150,paldies,thank you,,,c_3671
+f_101-150,lūdzu,please,,,c_3670
+f_101-150,es to gribu,I want this,,,c_3665
+f_101-150,tagad,now,,,c_1659
+f_101-150,pēcpusdiena,afternoon,,F,c_1658
+f_101-150,rīts,morning,9:00-11:00,M,c_1657
+f_101-150,nakts,night,,F,c_1656
+f_101-150,rīts,morning,6:00-9:00,M,c_1655
+f_101-150,vakars,evening,,M,c_1654
+f_101-150,pusdienlaiks,noon,,M,c_1653
+f_101-150,pusnakts,midnight,,F,c_1632
+f_101-150,stunda,hour,,F,c_1635
+f_101-150,minūte,minute,,F,c_1634
+f_101-150,sekunde,second,time,F,c_1633
+f_101-150,diena,day,,F,c_1660
+f_101-150,nedēļa,week,,F,c_1661
+f_101-150,mēnesis,month,,M,c_1662
+f_101-150,gads,year,,M,c_1663
+f_101-150,laiks,time,,M,k_76
+f_101-150,datums,date,time,M,k_77
+f_101-150,aizvakar,the day before yesterday,,,c_1700
+f_101-150,vakar,yesterday,,,c_1701
+f_101-150,šodien,today,,,c_1702
+f_101-150,rīt,tomorrow,,,c_1703
+f_101-150,parīt,the day after tomorrow,,,c_1704
+f_101-150,pirmdiena,Monday,,F,c_3796
+f_101-150,otrdiena,Tuesday,,F,c_3797
+f_101-150,trešdiena,Wednesday,,F,c_3798
+f_101-150,ceturtdiena,Thursday,,F,c_3799
+f_101-150,piektdiena,Friday,,F,c_3800
+f_101-150,sestdiena,Saturday,,F,c_3801
+f_101-150,svētdiena,Sunday,,F,c_3802
+f_101-150,Rīt ir sestdiena,Tomorrow is Saturday,,,c_3745
+f_101-150,dzīve,life,,F,k_79
+f_101-150,sieviete,woman,,F,c_2829
+f_101-150,vīrietis,man,,M,c_2828
+f_101-150,mīlestība,love,,F,c_1766
+f_101-150,draugs,boyfriend,,M,c_1765
+f_101-150,draudzene,girlfriend,,F,c_1764
+f_101-150,draugs,friend,,M,c_1763
+f_101-150,skūpsts,kiss,,M,c_1776
+f_101-150,sekss,sex,,M,c_1774
+f_101-150,bērns,child,,M,c_1758
+f_101-150,mazulis,baby,,M,c_1753
+f_101-150,meitene,girl,,F,c_2831
+f_101-150,zēns,boy,,M,c_2830
+f_151-200,mamma,mum,,F,c_3761
+f_151-200,tētis,dad,,M,c_3760
+f_151-200,māte,mother,,F,c_1715
+f_151-200,tēvs,father,,M,c_1714
+f_151-200,vecāki,parents,,M,c_1742
+f_151-200,dēls,son,,M,c_1731
+f_151-200,meita,daughter,,F,c_1730
+f_151-200,mazā māsa,little sister,,F,c_1727
+f_151-200,mazais brālis,little brother,,M,c_1725
+f_151-200,vecākā māsa,big sister,,F,c_1726
+f_151-200,vecākais brālis,big brother,,M,c_1724
+f_151-200,stāvēt,to stand,,,c_907
+f_151-200,sēdēt,to sit,,,c_906
+f_151-200,gulēt,to lie,,,c_905
+f_151-200,aizvērt,to close,,,c_904
+f_151-200,atvērt,to open,e.g. a door,,c_903
+f_151-200,zaudēt,to lose,,,c_900
+f_151-200,uzvarēt,to win,,,c_899
+f_151-200,mirt,to die,,,c_898
+f_151-200,dzīvot,to live,,,c_897
+f_151-200,ieslēgt,to turn on,,,c_893
+f_151-200,izslēgt,to turn off,,,c_892
+f_151-200,nogalināt,to kill,,,c_919
+f_151-200,ievainot,to injure,,,c_918
+f_151-200,pieskarties,to touch,,,c_944
+f_151-200,skatīties,to watch,,,c_943
+f_151-200,dzert,to drink,,,c_935
+f_151-200,ēst,to eat,,,c_934
+f_151-200,iet,to walk,,,c_931
+f_151-200,satikt,to meet,,,c_972
+f_151-200,derēt,to bet,,,c_970
+f_151-200,skūpstīt,to kiss,,,c_969
+f_151-200,sekot,to follow,,,c_967
+f_151-200,precēt,to marry,,,c_964
+f_151-200,atbildēt,to answer,,,c_960
+f_151-200,jautāt,to ask,,,c_958
+f_151-200,jautājums,question,,M,k_169
+f_151-200,uzņēmums,company,,M,k_150
+f_151-200,bizness,business,,M,k_149
+f_151-200,darbs,job,,M,c_1777
+f_151-200,nauda,money,,F,c_3471
+f_151-200,telefons,telephone,,M,c_3419
+f_151-200,birojs,office,,M,c_3241
+f_151-200,ārsts,doctor,,M,c_3313
+f_151-200,slimnīca,hospital,,F,c_2923
+f_151-200,medmāsa,nurse,,F,c_3314
+f_151-200,policists,policeman,,M,c_3317
+f_151-200,prezidents,president,of a state,M,c_3327
+f_151-200,balts,white,,,c_744
+f_151-200,melns,black,,,c_742
+f_201-250,sarkans,red,,,c_741
+f_201-250,zils,blue,,,c_733
+f_201-250,zaļš,green,,,c_737
+f_201-250,dzeltens,yellow,,,c_735
+f_201-250,lēns,slow,,,c_762
+f_201-250,ātrs,quick,,,c_761
+f_201-250,smieklīgs,funny,,,c_759
+f_201-250,negodīgs,unfair,,,c_756
+f_201-250,godīgs,fair,,,c_755
+f_201-250,sarežģīts,difficult,,,c_748
+f_201-250,viegls,easy,,,c_747
+f_201-250,Tas ir sarežģīti,This is difficult,,,c_3731
+f_201-250,bagāts,rich,,,c_746
+f_201-250,nabags,poor,,,c_745
+f_201-250,stiprs,strong,,,c_778
+f_201-250,vājš,weak,,,c_777
+f_201-250,drošs,safe,adjective,,c_776
+f_201-250,noguris,tired,,,c_775
+f_201-250,lepns,proud,,,c_773
+f_201-250,paēdis,full,from eating,,c_770
+f_201-250,slims,sick,,,c_766
+f_201-250,vesels,healthy,,,c_765
+f_201-250,dusmīgs,angry,,,c_763
+f_201-250,zems,low,,,c_795
+f_201-250,augsts,high,,,c_794
+f_201-250,taisns,straight,line,,c_788
+f_201-250,katrs,every,,,c_3664
+f_201-250,vienmēr,always,,,c_3663
+f_201-250,īstenībā,actually,,,c_3660
+f_201-250,atkal,again,,,c_3654
+f_201-250,jau,already,,,c_3653
+f_201-250,mazāk,less,,,c_3650
+f_201-250,visvairāk,most,,,c_3649
+f_201-250,vairāk,more,,,c_3648
+f_201-250,Es gribu vēl,I want more,,,c_3746
+f_201-250,neviens,none,,,c_3644
+f_201-250,ļoti,very,,,c_3642
+f_201-250,dzīvnieks,animal,,M,k_1
+f_201-250,cūka,pig,,F,c_198
+f_201-250,govs,cow,,F,c_86
+f_201-250,zirgs,horse,,M,c_85
+f_201-250,suns,dog,,M,c_79
+f_201-250,aita,sheep,,F,c_33
+f_201-250,pērtiķis,monkey,,M,c_28
+f_201-250,kaķis,cat,,M,c_21
+f_201-250,lācis,bear,,M,c_3
+f_201-250,vista,chicken,animal,F,c_891
+f_201-250,pīle,duck,,F,c_41
+f_201-250,tauriņš,butterfly,,M,c_106
+f_201-250,bite,bee,,F,c_52
+f_251-300,zivs,fish,animal,F,c_1053
+f_251-300,zirneklis,spider,,M,c_116
+f_251-300,čūska,snake,,F,c_75
+f_251-300,ārā,outside,,,c_810
+f_251-300,iekšā,inside,,,c_809
+f_251-300,tālu,far,,,c_806
+f_251-300,tuvu,close,,,c_805
+f_251-300,zem,below,,,c_804
+f_251-300,virs,above,,,c_803
+f_251-300,blakus,beside,,,c_802
+f_251-300,priekša,front,,,c_801
+f_251-300,atpakaļ,back,position,,c_800
+f_251-300,salds,sweet,,,c_829
+f_251-300,skābs,sour,,,c_828
+f_251-300,dīvains,strange,,,c_827
+f_251-300,mīksts,soft,,,c_822
+f_251-300,ciets,hard,,,c_821
+f_251-300,piemīlīgs,cute,,,c_874
+f_251-300,dumjš,stupid,,,c_873
+f_251-300,traks,crazy,,,c_864
+f_251-300,aizņemts,busy,,,c_857
+f_251-300,garš,tall,,,c_840
+f_251-300,īss,short,height,,c_839
+f_251-300,noraizējies,worried,,,c_837
+f_251-300,pārsteigts,surprised,,,c_838
+f_251-300,stilīgs,cool,,,c_836
+f_251-300,pieklājīgs,well-behaved,,,c_835
+f_251-300,ļauns,evil,,,c_834
+f_251-300,gudrs,clever,,,c_833
+f_251-300,auksts,cold,adjective,,c_881
+f_251-300,karsts,hot,temperature,,c_880
+f_251-300,galva,head,,F,c_621
+f_251-300,deguns,nose,,M,c_645
+f_251-300,mats,hair,,M,c_643
+f_251-300,mute,mouth,,F,c_641
+f_251-300,auss,ear,,F,c_638
+f_251-300,acs,eye,,F,c_607
+f_251-300,plauksta,hand,,F,c_619
+f_251-300,pēda,foot,,F,c_618
+f_251-300,sirds,heart,,F,c_710
+f_251-300,smadzenes,brain,,F,c_633
+f_251-300,vilkt,to pull,... open,,c_997
+f_251-300,grūst,to push,... open,,c_996
+f_251-300,spiest,to press,a button,,c_995
+f_251-300,sist,to hit,,,c_986
+f_251-300,ķert,to catch,,,c_985
+f_251-300,cīnīties,to fight,,,c_984
+f_251-300,mest,to throw,,,c_981
+f_251-300,skriet,to run,,,c_980
+f_251-300,lasīt,to read,,,c_1049
+f_301-350,rakstīt,to write,,,c_1048
+f_301-350,labot,to fix,,,c_1047
+f_301-350,skaitīt,to count,,,c_1043
+f_301-350,griezt,to cut,,,c_1042
+f_301-350,pārdot,to sell,,,c_1003
+f_301-350,pirkt,to buy,,,c_1002
+f_301-350,maksāt,to pay,,,c_1001
+f_301-350,mācīties,to study,,,c_998
+f_301-350,sapņot,to dream,,,c_1036
+f_301-350,gulēt,to sleep,,,c_1034
+f_301-350,spēlēt,to play,,,c_1032
+f_301-350,svinēt,to celebrate,,,c_1021
+f_301-350,atpūsties,to rest,,,c_1018
+f_301-350,baudīt,to enjoy,,,c_1013
+f_301-350,tīrīt,to clean,,,c_1007
+f_301-350,skola,school,,F,c_2927
+f_301-350,māja,house,,F,c_2987
+f_301-350,durvis,door,,F,c_1098
+f_301-350,vīrs,husband,,M,c_1737
+f_301-350,sieva,wife,,F,c_1736
+f_301-350,kāzas,wedding,,F,c_1778
+f_301-350,cilvēks,person,,M,k_40
+f_301-350,automašīna,car,,F,k_81
+f_301-350,māja,home,,F,k_49
+f_301-350,pilsēta,city,,F,k_129
+f_301-350,skaitlis,number,,M,k_20
+f_301-350,divdesmit viens,21,,,c_475
+f_301-350,divdesmit divi,22,,,c_476
+f_301-350,divdesmit seši,26,,,c_477
+f_301-350,trīsdesmit,30,,,c_478
+f_301-350,trīsdesmit viens,31,,,c_479
+f_301-350,trīsdesmit trīs,33,,,c_480
+f_301-350,trīsdesmit septiņi,37,,,c_481
+f_301-350,četrdesmit,40,,,c_482
+f_301-350,četrdesmit viens,41,,,c_483
+f_301-350,četrdesmit četri,44,,,c_484
+f_301-350,četrdesmit astoņi,48,,,c_485
+f_301-350,piecdesmit,50,,,c_486
+f_301-350,piecdesmit viens,51,,,c_487
+f_301-350,piecdesmit pieci,55,,,c_488
+f_301-350,piecdesmit deviņi,59,,,c_489
+f_301-350,sešdesmit,60,,,c_490
+f_301-350,sešdesmit viens,61,,,c_491
+f_301-350,sešdesmit divi,62,,,c_492
+f_301-350,sešdesmit seši,66,,,c_493
+f_301-350,septiņdesmit,70,,,c_494
+f_301-350,septiņdesmit viens,71,,,c_495
+f_301-350,septiņdesmit trīs,73,,,c_496
+f_301-350,septiņdesmit septiņi,77,,,c_497
+f_301-350,astoņdesmit,80,,,c_498
+f_351-400,astoņdesmit viens,81,,,c_499
+f_351-400,astoņdesmit četri,84,,,c_500
+f_351-400,astoņdesmit astoņi,88,,,c_501
+f_351-400,deviņdesmit,90,,,c_502
+f_351-400,deviņdesmit viens,91,,,c_503
+f_351-400,deviņdesmit pieci,95,,,c_504
+f_351-400,deviņdesmit deviņi,99,,,c_505
+f_351-400,viens simts,100,,,c_506
+f_351-400,viens tūkstotis,1000,,,c_551
+f_351-400,desmit tūkstoši,10.000,,,c_587
+f_351-400,simts tūkstoši,100.000,,,c_592
+f_351-400,viens miljons,1.000.000,,,c_594
+f_351-400,mans suns,my dog,,,c_3629
+f_351-400,tavs kaķis,your cat,,,c_3630
+f_351-400,viņas kleita,her dress,,,c_3631
+f_351-400,viņa automašīna,his car,,,c_3632
+f_351-400,tā bumba,its ball,,,c_3633
+f_351-400,mūsu mājas,our home,,,c_3634
+f_351-400,jūsu komanda,your team,,,c_3635
+f_351-400,viņu uzņēmums,their company,,,c_3636
+f_351-400,visi,everybody,,,c_3637
+f_351-400,kopā,together,,,c_3638
+f_351-400,citi,other,,,c_3639
+f_351-400,nav svarīgi,doesn't matter,,,c_3691
+f_351-400,priekā,cheers,,,c_3690
+f_351-400,nomierinies,relax,,,c_3686
+f_351-400,es piekrītu,I agree,,,c_3684
+f_351-400,laipni lūdzam,welcome,,,c_3682
+f_351-400,bez problēmām,no worries,,,c_3680
+f_351-400,pagriezies pa labi,turn right,,,c_3669
+f_351-400,pagriezies pa kreisi,turn left,,,c_3668
+f_351-400,ej taisni,go straight,,,c_3667
+f_351-400,nāc ar mani,Come with me,,,c_3666
+f_351-400,ola,egg,,F,c_1289
+f_351-400,siers,cheese,,M,c_1282
+f_351-400,piens,milk,,M,c_1281
+f_351-400,zivs,fish,to eat,F,c_3780
+f_351-400,gaļa,meat,,F,c_3779
+f_351-400,dārzenis,vegetable,,M,k_62
+f_351-400,auglis,fruit,,M,k_63
+f_351-400,kauls,bone,food,M,c_1322
+f_351-400,eļļa,oil,,F,c_3795
+f_351-400,maize,bread,,F,c_1433
+f_351-400,cukurs,sugar,,M,c_1424
+f_351-400,šokolāde,chocolate,,F,c_1484
+f_351-400,konfekte,candy,,F,c_1477
+f_351-400,kūka,cake,,F,c_1468
+f_351-400,dzēriens,drink,,M,k_68
+f_351-400,ūdens,water,,M,c_1492
+f_351-400,gāzēts ūdens,soda,,M,c_1493
+f_401-450,kafija,coffee,,F,c_1495
+f_401-450,tēja,tea,,F,c_1496
+f_401-450,alus,beer,,M,c_1521
+f_401-450,vīns,wine,,M,c_1512
+f_401-450,salāti,salad,,M,c_1530
+f_401-450,zupa,soup,,F,c_1531
+f_401-450,saldais ēdiens,dessert,,M,c_1532
+f_401-450,brokastis,breakfast,,F,c_1537
+f_401-450,pusdienas,lunch,,F,c_1538
+f_401-450,vakariņas,dinner,,F,c_1539
+f_401-450,pica,pizza,,F,c_1561
+f_401-450,autobuss,bus,,M,c_1849
+f_401-450,vilciens,train,,M,c_1869
+f_401-450,vilciena stacija,train station,,F,c_1851
+f_401-450,autobusa pietura,bus stop,,F,c_3762
+f_401-450,lidmašīna,plane,,F,c_1975
+f_401-450,kuģis,ship,,M,c_1974
+f_401-450,kravas automašīna,lorry,,F,c_1998
+f_401-450,velosipēds,bicycle,,M,c_1971
+f_401-450,motocikls,motorcycle,,M,c_1970
+f_401-450,taksometrs,taxi,,M,c_1964
+f_401-450,luksofors,traffic light,,M,c_3793
+f_401-450,autostāvvieta,car park,,F,c_1948
+f_401-450,ceļš,road,,M,c_1934
+f_401-450,apģērbs,clothing,,M,k_116
+f_401-450,kurpe,shoe,,F,k_117
+f_401-450,mētelis,coat,,M,c_2714
+f_401-450,džemperis,sweater,,M,c_2700
+f_401-450,krekls,shirt,,M,c_2699
+f_401-450,žakete,jacket,,F,c_2697
+f_401-450,uzvalks,suit,,M,c_2696
+f_401-450,bikses,trousers,,F,c_2693
+f_401-450,kleita,dress,,F,c_2691
+f_401-450,T krekls,T-shirt,,M,c_2688
+f_401-450,zeķe,sock,,F,c_2726
+f_401-450,krūšturis,bra,,M,c_2725
+f_401-450,apakšbikses,underpants,,F,c_2720
+f_401-450,brilles,glasses,,F,c_2761
+f_401-450,rokassoma,handbag,,F,c_2757
+f_401-450,sieviešu maks,purse,,M,c_2755
+f_401-450,kabatas portfelis,wallet,,M,c_2754
+f_401-450,gredzens,ring,,M,c_2751
+f_401-450,cepure,hat,,F,c_2743
+f_401-450,rokas pulkstenis,watch,,M,c_2741
+f_401-450,kabata,pocket,,F,c_2824
+f_401-450,Kā tevi sauc?,What's your name?,,,c_3709
+f_401-450,Mani sauc Deivids,My name is David,,,c_3736
+f_401-450,Man ir 22 gadi,I'm 22 years old,,,c_3737
+f_401-450,Kā iet?,How are you?,,,c_3703
+f_401-450,Vai tev viss kārtībā?,Are you ok?,,,c_3704
+f_451-500,Kur ir tualete?,Where is the toilet?,,,c_3711
+f_451-500,Man tevis pietrūkst,I miss you,,,c_3740
+f_451-500,pavasaris,spring,,M,c_1693
+f_451-500,vasara,summer,,F,c_1694
+f_451-500,rudens,autumn,,M,c_1695
+f_451-500,ziema,winter,,F,c_1696
+f_451-500,janvāris,January,,M,c_1681
+f_451-500,februāris,February,,M,c_1682
+f_451-500,marts,March,,M,c_1683
+f_451-500,aprīlis,April,,M,c_1684
+f_451-500,maijs,May,,M,c_1685
+f_451-500,jūnijs,June,,M,c_1686
+f_451-500,jūlijs,July,,M,c_1687
+f_451-500,augusts,August,,M,c_1688
+f_451-500,septembris,September,,M,c_1689
+f_451-500,oktobris,October,,M,c_1690
+f_451-500,novembris,November,,M,c_1691
+f_451-500,decembris,December,,M,c_1692
+f_451-500,iepirkšanās,shopping,,F,k_130
+f_451-500,rēķins,bill,,M,c_2920
+f_451-500,tirgus,market,,M,c_2902
+f_451-500,lielveikals,supermarket,,M,c_2898
+f_451-500,ēka,building,,F,k_131
+f_451-500,dzīvoklis,apartment,,M,c_2984
+f_451-500,universitāte,university,,F,c_2928
+f_451-500,ferma,farm,,F,c_2926
+f_451-500,baznīca,church,,F,c_2930
+f_451-500,restorāns,restaurant,,M,c_2951
+f_451-500,bārs,bar,,M,c_2950
+f_451-500,sporta zāle,gym,,F,c_2947
+f_451-500,parks,park,,M,c_2944
+f_451-500,tualete,toilet,public,F,c_2956
+f_451-500,karte,map,,F,c_2959
+f_451-500,ātrā palīdzība,ambulance,,F,c_3046
+f_451-500,policija,police,,F,c_3047
+f_451-500,ierocis,gun,,M,c_3061
+f_451-500,ugunsdzēsēji,firefighters,,M,c_3777
+f_451-500,valsts,country,,F,c_3070
+f_451-500,priekšpilsēta,suburb,,F,c_3077
+f_451-500,ciems,village,,M,c_3078
+f_451-500,veselība,health,,F,k_139
+f_451-500,medicīna,medicine,,F,k_141
+f_451-500,nelaimes gadījums,accident,,M,c_3164
+f_451-500,pacients,patient,,M,c_3087
+f_451-500,operācija,surgery,,F,c_3088
+f_451-500,tablete,pill,,F,c_3229
+f_451-500,drudzis,fever,,M,c_3111
+f_451-500,saaukstēšanās,cold,sickness,F,c_3114
+f_451-500,brūce,wound,,F,c_3168
+f_451-500,pieraksts,appointment,,M,c_3089
+f_501-550,klepus,cough,,M,c_3115
+f_501-550,kakls,neck,,M,c_628
+f_501-550,dibens,bottom,,M,c_650
+f_501-550,plecs,shoulder,,M,c_625
+f_501-550,celis,knee,,M,c_620
+f_501-550,kāja,leg,,F,c_613
+f_501-550,roka,arm,,F,c_611
+f_501-550,vēders,belly,,M,c_614
+f_501-550,krūts,bosom,,F,c_615
+f_501-550,mugura,back,part of body,F,c_653
+f_501-550,zobs,tooth,,M,c_649
+f_501-550,mēle,tongue,,F,c_646
+f_501-550,lūpas,lip,,F,c_644
+f_501-550,pirksts,finger,,M,c_890
+f_501-550,kājas pirksts,toe,,M,c_663
+f_501-550,kuņģis,stomach,,M,c_714
+f_501-550,plauša,lung,,F,c_713
+f_501-550,aknas,liver,,F,c_711
+f_501-550,nervs,nerve,,M,c_704
+f_501-550,niere,kidney,,F,c_702
+f_501-550,zarna,intestine,,F,c_696
+f_501-550,krāsa,colour,,F,k_34
+f_501-550,oranžs,orange,colour,,c_739
+f_501-550,pelēks,grey,,,c_736
+f_501-550,brūns,brown,,,c_734
+f_501-550,rozā,pink,,,c_740
+f_501-550,garlaicīgs,boring,,,c_760
+f_501-550,smags,heavy,,,c_754
+f_501-550,viegls,light,weight,,c_753
+f_501-550,vientuļš,lonely,,,c_774
+f_501-550,izsalcis,hungry,,,c_768
+f_501-550,izslāpis,thirsty,,,c_769
+f_501-550,bēdīgs,sad,,,c_767
+f_501-550,stāvs,steep,,,c_787
+f_501-550,plakans,flat,,,c_786
+f_501-550,apaļš,round,,,c_785
+f_501-550,kantains,square,adjective,,c_784
+f_501-550,šaurs,narrow,,,c_782
+f_501-550,plašs,broad,,,c_781
+f_501-550,dziļš,deep,,,c_780
+f_501-550,sekls,shallow,,,c_779
+f_501-550,milzīgs,huge,,,c_783
+f_501-550,ziemeļi,north,,,c_812
+f_501-550,austrumi,east,,,c_811
+f_501-550,dienvidi,south,,,c_813
+f_501-550,rietumi,west,,,c_814
+f_501-550,netīrs,dirty,,,c_826
+f_501-550,tīrs,clean,,,c_825
+f_501-550,pilns,full,not empty,,c_820
+f_501-550,tukšs,empty,,,c_819
+f_51-100,viens,1,,,c_455
+f_51-100,divi,2,,,c_456
+f_51-100,trīs,3,,,c_457
+f_51-100,četri,4,,,c_458
+f_51-100,pieci,5,,,c_459
+f_51-100,seši,6,,,c_460
+f_51-100,septiņi,7,,,c_461
+f_51-100,astoņi,8,,,c_462
+f_51-100,deviņi,9,,,c_463
+f_51-100,desmit,10,,,c_464
+f_51-100,vienpadsmit,11,,,c_465
+f_51-100,divpadsmit,12,,,c_466
+f_51-100,trīspadsmit,13,,,c_467
+f_51-100,četrpadsmit,14,,,c_468
+f_51-100,piecpadsmit,15,,,c_469
+f_51-100,sešpadsmit,16,,,c_470
+f_51-100,septiņpadsmit,17,,,c_471
+f_51-100,astoņpadsmit,18,,,c_472
+f_51-100,deviņpadsmit,19,,,c_473
+f_51-100,divdesmit,20,,,c_474
+f_51-100,jauns,new,,,c_758
+f_51-100,vecs,old,not new,,c_757
+f_51-100,maz,few,,,c_752
+f_51-100,daudz,many,,,c_751
+f_51-100,cik daudz?,how much?,,,c_3702
+f_51-100,cik daudz?,how many?,,,c_3701
+f_51-100,nepareizs,wrong,,,c_750
+f_51-100,pareizs,correct,,,c_749
+f_51-100,slikts,bad,,,c_772
+f_51-100,labs,good,,,c_771
+f_51-100,laimīgs,happy,,,c_764
+f_51-100,īss,short,length,,c_793
+f_51-100,garš,long,,,c_792
+f_51-100,mazs,small,,,c_791
+f_51-100,liels,big,,,c_790
+f_51-100,tur,there,,,c_808
+f_51-100,šeit,here,,,c_807
+f_51-100,labais,right,,,c_797
+f_51-100,kreisais,left,,,c_796
+f_51-100,skaists,beautiful,,,c_862
+f_51-100,jauns,young,,,c_853
+f_51-100,vecs,old,not young,,c_852
+f_51-100,sveiki,hello,,,c_3788
+f_51-100,tiksimies vēlāk,see you later,,,c_3689
+f_51-100,labi,ok,,,c_3688
+f_51-100,saudzē sevi,take care,,,c_3687
+f_51-100,neuztraucies,don't worry,,,c_3685
+f_51-100,protams,of course,,,c_3683
+f_51-100,labdien,good day,,,c_3679
+f_51-100,čau,hi,,,c_3678
+f_551-600,dārgs,expensive,,,c_818
+f_551-600,lēts,cheap,,,c_817
+f_551-600,tumšs,dark,,,c_816
+f_551-600,gaišs,light,colour,,c_815
+f_551-600,seksīgs,sexy,,,c_872
+f_551-600,slinks,lazy,,,c_871
+f_551-600,drosmīgs,brave,,,c_869
+f_551-600,devīgs,generous,,,c_868
+f_551-600,izskatīgs,handsome,,,c_866
+f_551-600,neglīts,ugly,,,c_865
+f_551-600,muļķīgs,silly,,,c_863
+f_551-600,draudzīgs,friendly,,,c_856
+f_551-600,vainīgs,guilty,,,c_854
+f_551-600,akls,blind,,,c_849
+f_551-600,piedzēries,drunk,,,c_848
+f_551-600,slapjš,wet,,,c_875
+f_551-600,sauss,dry,,,c_876
+f_551-600,silts,warm,,,c_877
+f_551-600,skaļš,loud,,,c_882
+f_551-600,mierīgs,quiet,,,c_883
+f_551-600,kluss,silent,,,c_884
+f_551-600,virtuve,kitchen,,F,c_1089
+f_551-600,vannas istaba,bathroom,,F,c_1096
+f_551-600,dzīvojamā istaba,living room,,F,c_1087
+f_551-600,guļamistaba,bedroom,,F,c_1088
+f_551-600,dārzs,garden,,M,c_1110
+f_551-600,garāža,garage,,F,c_1109
+f_551-600,siena,wall,,F,c_1106
+f_551-600,pagrabs,basement,,M,c_1102
+f_551-600,tualete,toilet,at home,F,c_1100
+f_551-600,kāpnes,stairs,,F,c_1095
+f_551-600,jumts,roof,,M,c_1093
+f_551-600,logs,window,building,M,c_1092
+f_551-600,nazis,knife,,M,c_1175
+f_551-600,tase,cup,for hot drinks,F,c_1172
+f_551-600,glāze,glass,,F,c_1167
+f_551-600,šķīvis,plate,,M,c_1166
+f_551-600,krūze,cup,for cold drinks,F,c_1119
+f_551-600,miskaste,garbage bin,,F,c_1139
+f_551-600,bļoda,bowl,,F,c_1168
+f_551-600,televizors,TV set,,M,c_1140
+f_551-600,rakstāmgalds,desk,,M,c_1194
+f_551-600,gulta,bed,,F,c_1190
+f_551-600,spogulis,mirror,,M,c_1126
+f_551-600,duša,shower,,F,c_1215
+f_551-600,dīvāns,sofa,,M,c_1129
+f_551-600,bilde,picture,,F,c_1136
+f_551-600,pulkstenis,clock,,M,c_1137
+f_551-600,galds,table,,M,c_1234
+f_551-600,krēsls,chair,,M,c_1235
+f_601-650,baseins,swimming pool,garden,M,c_1250
+f_601-650,zvans,bell,,M,c_1278
+f_601-650,kaimiņš,neighbour,,M,c_1280
+f_601-650,izgāzties,to fail,,,c_901
+f_601-650,izvēlēties,to choose,,,c_928
+f_601-650,šaut,to shoot,,,c_926
+f_601-650,balsot,to vote,,,c_924
+f_601-650,krist,to fall,,,c_923
+f_601-650,aizsargāt,to defend,,,c_922
+f_601-650,uzbrukt,to attack,,,c_921
+f_601-650,zagt,to steal,,,c_927
+f_601-650,degt,to burn,,,c_915
+f_601-650,glābt,to rescue,,,c_914
+f_601-650,smēķēt,to smoke,,,c_913
+f_601-650,lidot,to fly,,,c_912
+f_601-650,nest,to carry,,,c_909
+f_601-650,spļaut,to spit,,,c_953
+f_601-650,spert,to kick,,,c_951
+f_601-650,kost,to bite,,,c_947
+f_601-650,elpot,to breathe,,,c_945
+f_601-650,smaržot,to smell,,,c_942
+f_601-650,raudāt,to cry,,,c_937
+f_601-650,dziedāt,to sing,,,c_936
+f_601-650,smaidīt,to smile,,,c_933
+f_601-650,smieties,to laugh,,,c_932
+f_601-650,augt,to grow,,,c_930
+f_601-650,sarauties,to shrink,,,c_929
+f_601-650,strīdēties,to argue,,,c_976
+f_601-650,draudēt,to threaten,,,c_975
+f_601-650,dalīties,to share,,,c_973
+f_601-650,barot,to feed,,,c_971
+f_601-650,slēpt,to hide,,,c_968
+f_601-650,brīdināt,to warn,,,c_959
+f_601-650,peldēt,to swim,,,c_979
+f_601-650,lēkt,to jump,,,c_983
+f_601-650,rullēt,to roll,,,c_988
+f_601-650,celt,to lift,,,c_991
+f_601-650,rakt,to dig,,,c_992
+f_601-650,kopēt,to copy,,,c_1046
+f_601-650,piegādāt,to deliver,,,c_1052
+f_601-650,meklēt,to look for,,,c_1038
+f_601-650,vingrināties,to practice,,,c_1004
+f_601-650,ceļot,to travel,,,c_1033
+f_601-650,gleznot,to paint,,,c_1031
+f_601-650,iet dušā,to take a shower,,,c_1024
+f_601-650,atvērt,to open,unlock,,c_1020
+f_601-650,aizslēgt,to lock,,,c_1019
+f_601-650,mazgāt,to wash,,,c_1017
+f_601-650,lūgties,to pray,,,c_1016
+f_601-650,gatavot,to cook,,,c_1015
+f_651-700,grāmata,book,,F,c_2166
+f_651-700,bibliotēka,library,,F,c_2162
+f_651-700,mājas darbs,homework,,M,c_2157
+f_651-700,eksāmens,exam,,M,c_2156
+f_651-700,stunda,lesson,,F,c_2155
+f_651-700,zinātne,science,,F,c_2168
+f_651-700,vēsture,history,,F,c_2167
+f_651-700,māksla,art,,F,c_2171
+f_651-700,angļu valoda,English,,F,c_2172
+f_651-700,franču valoda,French,,F,c_2177
+f_651-700,pildspalva,pen,,F,c_2190
+f_651-700,zīmulis,pencil,,M,c_2188
+f_651-700,trīs procenti,3%,,,c_2214
+f_651-700,pirmais,first,,M,c_2217
+f_651-700,otrais,second,2nd,M,c_2218
+f_651-700,trešais,third,,M,c_2219
+f_651-700,ceturtais,fourth,,M,c_2220
+f_651-700,rezultāts,result,,M,c_2216
+f_651-700,kvadrāts,square,shape,M,c_2237
+f_651-700,aplis,circle,,M,c_2231
+f_651-700,laukums,area,,M,c_2254
+f_651-700,pētniecība,research,,F,c_2292
+f_651-700,grāds,degree,,M,c_2290
+f_651-700,bakalaurs,bachelor,,M,c_2285
+f_651-700,maģistrs,master,,M,c_2286
+f_651-700,x ir mazāks par y,x &lt; y,,,c_2319
+f_651-700,x ir lielāks par y,x > y,,,c_2320
+f_651-700,stress,stress,,M,c_3255
+f_651-700,apdrošināšana,insurance,,F,c_3246
+f_651-700,personāls,staff,,M,c_3242
+f_651-700,nodaļa,department,,F,c_3247
+f_651-700,alga,salary,,F,c_3243
+f_651-700,adrese,address,,F,c_3265
+f_651-700,vēstule,letter,post,F,c_3262
+f_651-700,kapteinis,captain,,M,c_3310
+f_651-700,detektīvs,detective,,M,c_3319
+f_651-700,pilots,pilot,,M,c_3302
+f_651-700,profesors,professor,,M,c_3301
+f_651-700,skolotājs,teacher,,M,c_3298
+f_651-700,advokāts,lawyer,,M,c_3292
+f_651-700,sekretāre,secretary,,F,c_3290
+f_651-700,asistents,assistant,,M,c_3289
+f_651-700,tiesnesis,judge,,M,c_3288
+f_651-700,direktors,director,business,M,c_3287
+f_651-700,vadītājs,manager,,M,c_3285
+f_651-700,pavārs,cook,,M,c_3359
+f_651-700,taksometra vadītājs,taxi driver,,M,c_3358
+f_651-700,autobusa vadītājs,bus driver,,M,c_3356
+f_651-700,noziedznieks,criminal,,M,c_3393
+f_651-700,modele,model,,F,c_3380
+f_701-750,mākslinieks,artist,,M,c_3378
+f_701-750,telefona numurs,telephone number,,M,c_3442
+f_701-750,signāls,signal,of phone,M,c_3439
+f_701-750,lietotne,app,,F,c_3437
+f_701-750,tērzēšana,chat,,F,c_3436
+f_701-750,fails,file,,M,c_3434
+f_701-750,url,url,,M,c_3429
+f_701-750,e-pasta adrese,e-mail address,,F,c_3428
+f_701-750,tīmekļa vietne,website,,F,c_3427
+f_701-750,e-pasts,e-mail,,M,c_3425
+f_701-750,mobilais telefons,mobile phone,,M,c_3418
+f_701-750,likums,law,,M,c_3456
+f_701-750,cietums,prison,,M,c_3451
+f_701-750,pierādījumi,evidence,,M,c_3449
+f_701-750,soda nauda,fine,,F,c_3448
+f_701-750,liecinieks,witness,,M,c_3445
+f_701-750,tiesa,court,,F,c_3443
+f_701-750,paraksts,signature,,M,c_3487
+f_701-750,zaudējumi,loss,,M,c_3545
+f_701-750,peļņa,profit,,F,c_3544
+f_701-750,klients,customer,,M,c_3464
+f_701-750,summa,amount,,F,c_3461
+f_701-750,kredītkarte,credit card,,F,c_3457
+f_701-750,parole,password,,F,c_3459
+f_701-750,bankomāts,cash machine,,M,c_3473
+f_701-750,peldbaseins,swimming pool,competition,M,c_3527
+f_701-750,elektrība,power,,F,c_3562
+f_701-750,fotoaparāts,camera,,M,c_3553
+f_701-750,radio,radio,,M,c_3549
+f_701-750,dāvana,present,gift,F,c_3584
+f_701-750,pudele,bottle,,F,c_3574
+f_701-750,maiss,bag,,M,c_3575
+f_701-750,atslēga,key,,F,c_3568
+f_701-750,lelle,doll,,F,c_3609
+f_701-750,eņģelis,angel,,M,c_3614
+f_701-750,ķemme,comb,,F,c_2863
+f_701-750,zobu pasta,toothpaste,,F,c_2862
+f_701-750,zobu birste,toothbrush,,F,c_2861
+f_701-750,šampūns,shampoo,,M,c_2860
+f_701-750,krēms,cream,pharmaceutical,M,c_2858
+f_701-750,papīra salvete,tissue,,F,c_2856
+f_701-750,lūpu krāsa,lipstick,,F,c_2877
+f_701-750,televīzija,TV,,F,c_3782
+f_701-750,kinoteātris,cinema,,M,c_3781
+f_701-750,ziņas,news,,F,c_2018
+f_701-750,sēdeklis,seat,,M,c_2016
+f_701-750,biļete,ticket,,F,c_2015
+f_701-750,ekrāns,screen,cinema,M,c_2014
+f_701-750,mūzika,music,,F,k_90
+f_701-750,skatuve,stage,,F,c_2103
+f_751-800,skatītāji,audience,,M,c_2100
+f_751-800,glezna,painting,,F,c_2083
+f_751-800,joks,joke,,M,c_2129
+f_751-800,raksts,article,,M,c_2126
+f_751-800,avīze,newspaper,,F,c_2124
+f_751-800,žurnāls,magazine,,M,c_2123
+f_751-800,reklāma,advertisement,,F,c_2120
+f_751-800,daba,nature,,F,k_104
+f_751-800,pelni,ash,,M,c_2351
+f_751-800,uguns,fire,general,F,c_2347
+f_751-800,dimants,diamond,,M,c_2339
+f_751-800,mēness,moon,,M,c_2364
+f_751-800,zeme,earth,,F,c_2357
+f_751-800,saule,sun,,F,c_2354
+f_751-800,zvaigzne,star,,F,c_2353
+f_751-800,planēta,planet,,F,c_2352
+f_751-800,visums,universe,,M,k_106
+f_751-800,krasts,coast,,M,c_2444
+f_751-800,ezers,lake,,M,c_2442
+f_751-800,mežs,forest,,M,c_2437
+f_751-800,tuksnesis,desert,dry place,M,c_2436
+f_751-800,paugurs,hill,,M,c_2432
+f_751-800,akmens,rock,stone,M,c_2431
+f_751-800,upe,river,,F,c_2427
+f_751-800,ieleja,valley,,F,c_2426
+f_751-800,kalns,mountain,,M,c_2417
+f_751-800,sala,island,,F,c_2412
+f_751-800,okeāns,ocean,,M,c_2411
+f_751-800,jūra,sea,,F,c_2410
+f_751-800,laikapstākļi,weather,,M,k_109
+f_751-800,ledus,ice,,M,c_2465
+f_751-800,sniegs,snow,,M,c_2464
+f_751-800,vētra,storm,,F,c_2460
+f_751-800,lietus,rain,,M,c_2450
+f_751-800,vējš,wind,,M,c_2449
+f_751-800,augs,plant,,M,k_111
+f_751-800,koks,tree,,M,c_2477
+f_751-800,zāle,grass,,F,c_2508
+f_751-800,roze,rose,,F,c_2503
+f_751-800,puķe,flower,,F,c_2495
+f_751-800,gāze,gas,,F,c_2534
+f_751-800,metāls,metal,,M,c_2531
+f_751-800,zelts,gold,,M,c_2628
+f_751-800,sudrabs,silver,,M,c_2596
+f_751-800,Sudrabs ir lētāks par zeltu,Silver is cheaper than gold,,,c_3747
+f_751-800,Zelts ir dārgāks par sudrabu,Gold is more expensive than silver,,,c_3748
+f_751-800,brīvdiena,holiday,,F,k_75
+f_751-800,biedrs,member,,M,c_3759
+f_751-800,viesnīca,hotel,,F,c_1620
+f_751-800,pludmale,beach,,F,c_1618
+f_801-850,viesis,guest,,M,c_1602
+f_801-850,dzimšanas diena,birthday,,F,c_1664
+f_801-850,Ziemassvētki,Christmas,,M,c_1665
+f_801-850,Jaunais gads,New Year,,M,c_1666
+f_801-850,Lieldienas,Easter,,F,c_1670
+f_801-850,tēvocis,uncle,,M,c_1721
+f_801-850,tante,aunt,,F,c_1720
+f_801-850,vecāmāte,grandmother,paternal,F,c_1718
+f_801-850,vectēvs,grandfather,paternal,M,c_1716
+f_801-850,vecāmāte,grandmother,maternal,F,c_1719
+f_801-850,vectēvs,grandfather,maternal,M,c_1717
+f_801-850,nāve,death,,F,c_1801
+f_801-850,kaps,grave,,M,c_1795
+f_801-850,šķiršanās,divorce,,F,c_1779
+f_801-850,līgava,bride,,F,c_1781
+f_801-850,līgavainis,groom,,M,c_1780
+f_801-850,simtu viens,101,,,c_507
+f_801-850,simtu pieci,105,,,c_508
+f_801-850,simtu desmit,110,,,c_509
+f_801-850,simtu piecdesmit viens,151,,,c_510
+f_801-850,divi simti,200,,,c_511
+f_801-850,divi simti divi,202,,,c_512
+f_801-850,divi simti seši,206,,,c_513
+f_801-850,divi simti divdesmit,220,,,c_514
+f_801-850,divi simti sešdesmit divi,262,,,c_515
+f_801-850,trīs simti,300,,,c_516
+f_801-850,trīs simti trīs,303,,,c_517
+f_801-850,trīs simti septiņi,307,,,c_518
+f_801-850,trīs simti trīsdesmit,330,,,c_519
+f_801-850,trīs simti septiņdesmit trīs,373,,,c_520
+f_801-850,četri simti,400,,,c_521
+f_801-850,četri simti četri,404,,,c_522
+f_801-850,četri simti astoņi,408,,,c_523
+f_801-850,četri simti četrdesmit,440,,,c_524
+f_801-850,četri simti astoņdesmit četri,484,,,c_525
+f_801-850,pieci simti,500,,,c_526
+f_801-850,pieci simti pieci,505,,,c_527
+f_801-850,pieci simti deviņi,509,,,c_528
+f_801-850,pieci simti piecdesmit,550,,,c_529
+f_801-850,pieci simti deviņdesmit pieci,595,,,c_530
+f_801-850,seši simti,600,,,c_531
+f_801-850,seši simti viens,601,,,c_532
+f_801-850,seši simti seši,606,,,c_533
+f_801-850,seši simti sešpadsmit,616,,,c_534
+f_801-850,seši simti sešdesmit,660,,,c_535
+f_801-850,septiņi simti,700,,,c_536
+f_801-850,septiņi simti divi,702,,,c_537
+f_801-850,septiņi simti septiņi,707,,,c_538
+f_801-850,septiņi simti divdesmit septiņi,727,,,c_539
+f_801-850,septiņi simti septiņdesmit,770,,,c_540
+f_851-900,astoņi simti,800,,,c_541
+f_851-900,astoņi simti trīs,803,,,c_542
+f_851-900,astoņi simti astoņi,808,,,c_543
+f_851-900,astoņi simti trīsdesmit astoņi,838,,,c_544
+f_851-900,astoņi simti astoņdesmit,880,,,c_545
+f_851-900,deviņi simti,900,,,c_546
+f_851-900,deviņi simti četri,904,,,c_547
+f_851-900,deviņi simti deviņi,909,,,c_548
+f_851-900,deviņi simti četrdesmit deviņi,949,,,c_549
+f_851-900,deviņi simti deviņdesmit,990,,,c_550
+f_851-900,tīģeris,tiger,,M,c_92
+f_851-900,pele,mouse,animal,F,c_192
+f_851-900,žurka,rat,,F,c_195
+f_851-900,trusis,rabbit,,M,c_89
+f_851-900,lauva,lion,,F,c_25
+f_851-900,ēzelis,donkey,,M,c_2
+f_851-900,zilonis,elephant,,M,c_9
+f_851-900,putns,bird,,M,k_3
+f_851-900,gailis,cockerel,,M,c_17
+f_851-900,balodis,pigeon,,M,c_100
+f_851-900,zoss,goose,,F,c_44
+f_851-900,kukainis,insect,,M,k_4
+f_851-900,vabole,bug,,F,c_103
+f_851-900,ods,mosquito,,M,c_58
+f_851-900,muša,fly,,F,c_53
+f_851-900,skudra,ant,,F,c_51
+f_851-900,valis,whale,,M,c_111
+f_851-900,haizivs,shark,,F,c_67
+f_851-900,delfīns,dolphin,,M,c_60
+f_851-900,gliemezis,snail,,M,c_115
+f_851-900,varde,frog,,F,c_81
+f_851-900,bieži,often,,,c_3662
+f_851-900,nekavējoties,immediately,,,c_3661
+f_851-900,pēkšņi,suddenly,,,c_3658
+f_851-900,lai gan,although,,,c_3657
+f_851-900,vingrošana,gymnastics,,F,c_141
+f_851-900,teniss,tennis,,M,c_138
+f_851-900,skriešana,running,,F,c_129
+f_851-900,riteņbraukšana,cycling,,F,c_122
+f_851-900,golfs,golf,,M,c_125
+f_851-900,slidošana,ice skating,,F,c_143
+f_851-900,futbols,football,,M,c_158
+f_851-900,basketbols,basketball,,M,c_155
+f_851-900,peldēšana,swimming,,F,c_208
+f_851-900,niršana,diving,under the water,F,c_169
+f_851-900,pārgājiens,hiking,,M,c_191
+f_851-900,Apvienotā Karaliste,United Kingdom,,F,c_283
+f_851-900,Spānija,Spain,,F,c_280
+f_851-900,Šveice,Switzerland,,F,c_276
+f_851-900,Itālija,Italy,,F,c_257
+f_901-950,Francija,France,,F,c_252
+f_901-950,Vācija,Germany,,F,c_248
+f_901-950,Taizeme,Thailand,,F,c_334
+f_901-950,Singapūra,Singapore,,F,c_328
+f_901-950,Krievija,Russia,,F,c_326
+f_901-950,Japāna,Japan,,F,c_304
+f_901-950,Izraēla,Israel,,F,c_303
+f_901-950,Indija,India,,F,c_299
+f_901-950,Ķīna,China,,F,c_296
+f_901-950,Amerikas Savienotās Valstis,The United States of America,,F,c_378
+f_901-950,Meksika,Mexico,,F,c_365
+f_901-950,Kanāda,Canada,,F,c_362
+f_901-950,Čīle,Chile,,F,c_348
+f_901-950,Brazīlija,Brazil,,F,c_346
+f_901-950,Argentīna,Argentina,,F,c_340
+f_901-950,Dienvidāfrika,South Africa,,F,c_425
+f_901-950,Nigērija,Nigeria,,F,c_414
+f_901-950,Maroka,Morocco,,F,c_409
+f_901-950,Lībija,Libya,,F,c_404
+f_901-950,Kenija,Kenya,,F,c_400
+f_901-950,Alžīrija,Algeria,,F,c_382
+f_901-950,Ēģipte,Egypt,,F,c_380
+f_901-950,Jaunzēlande,New Zealand,,F,c_444
+f_901-950,Austrālija,Australia,,F,c_435
+f_901-950,Āfrika,Africa,,F,k_18
+f_901-950,Eiropa,Europe,,F,k_15
+f_901-950,Āzija,Asia,,F,k_16
+f_901-950,Amerika,America,,F,k_17
+f_901-950,piecpadsmit minūtes,quarter of an hour,,,c_1639
+f_901-950,pusstunda,half an hour,,,c_1638
+f_901-950,četrdesmit piecas minūtes,three quarters of an hour,,,c_1640
+f_901-950,pulksten viens,1:00,,,c_1641
+f_901-950,piecas pāri diviem,2:05,,,c_1642
+f_901-950,desmit pāri trijiem,3:10,,,c_1643
+f_901-950,piecpadsmit pāri četriem,4:15,,,c_1644
+f_901-950,divdesmit pāri pieciem,5:20,,,c_1645
+f_901-950,divdesmit piecas pāri sešiem,6:25,,,c_1646
+f_901-950,pusastoņi,7:30,,,c_1647
+f_901-950,astoņi trīsdesmit piecas,8:35,,,c_1648
+f_901-950,bez divdesmit desmit,9:40,,,c_1649
+f_901-950,bez piecpadsmit vienpadsmit,10:45,,,c_1650
+f_901-950,bez desmit divpadsmit,11:50,,,c_1651
+f_901-950,bez piecām viens,12:55,,,c_1652
+f_901-950,viens naktī,one o'clock in the morning,,,c_1636
+f_901-950,divi pēcpusdienā,two o'clock in the afternoon,,,c_1637
+f_901-950,pagājušonedēļ,last week,,,c_1705
+f_901-950,šonedēļ,this week,,,c_1706
+f_901-950,nākamnedēļ,next week,,,c_1707
+f_901-950,pagājušogad,last year,,,c_1708
+f_901-950,šogad,this year,,,c_1709
+f_951-1000,nākamgad,next year,,,c_1710
+f_951-1000,pāgājušomēnes,last month,,,c_1711
+f_951-1000,šomēnes,this month,,,c_1712
+f_951-1000,nākammēnes,next month,,,c_1713
+f_951-1000,divi tūkstoši četrpadsmitā gada pirmais janvāris,2014-01-01,,,c_1671
+f_951-1000,divi tūkstoši trešā gada divdesmit piektais februāris,2003-02-25,,,c_1680
+f_951-1000,tūkstoš deviņi simti astoņdesmit astotā gada divpadsmitais aprīlis,1988-04-12,,,c_1674
+f_951-1000,tūkstoš astoņi simti deviņdesmit devītā gada trīspadsmitais oktobris,1899-10-13,,,c_1675
+f_951-1000,tūkstoš deviņi simti septītā gada trīsdesmitais septembris,1907-09-30,,,c_1679
+f_951-1000,divi tūkstošā gada divpadsmitais decembris,2000-12-12,,,c_1676
+f_951-1000,piere,forehead,,F,c_640
+f_951-1000,krunka,wrinkle,,F,c_639
+f_951-1000,zods,chin,,M,c_636
+f_951-1000,vaigs,cheek,,M,c_635
+f_951-1000,bārda,beard,,F,c_634
+f_951-1000,skropstas,eyelashes,,F,c_609
+f_951-1000,uzacs,eyebrow,,F,c_608
+f_951-1000,viduklis,waist,,M,c_655
+f_951-1000,pakausis,nape,,M,c_652
+f_951-1000,krūškurvis,chest,,M,c_616
+f_951-1000,īkšķis,thumb,,M,c_670
+f_951-1000,mazais pirkstiņš,little finger,,M,c_669
+f_951-1000,zeltnesis,ring finger,,M,c_668
+f_951-1000,vidējais pirksts,middle finger,,M,c_667
+f_951-1000,rādītājpirksts,index finger,,M,c_666
+f_951-1000,plaukstas locītava,wrist,,F,c_660
+f_951-1000,nags,fingernail,,M,c_659
+f_951-1000,papēdis,heel,,M,c_657
+f_951-1000,mugurkauls,spine,,M,c_691
+f_951-1000,muskulis,muscle,,M,c_685
+f_951-1000,kauls,bone,part of body,M,c_683
+f_951-1000,skelets,skeleton,,M,c_678
+f_951-1000,riba,rib,,F,c_675
+f_951-1000,skriemelis,vertebra,,M,c_672
+f_951-1000,urīnpūslis,bladder,,M,c_701
+f_951-1000,vēna,vein,,F,c_700
+f_951-1000,artērija,artery,,F,c_699
+f_951-1000,maksts,vagina,,F,c_730
+f_951-1000,sperma,sperm,,F,c_726
+f_951-1000,dzimumloceklis,penis,,M,c_719
+f_951-1000,sēklinieks,testicle,,M,c_718
+f_951-1000,sulīgs,juicy,,,c_832
+f_951-1000,pikants,hot,spicy,,c_831
+f_951-1000,sāļš,salty,,,c_830
+f_951-1000,jēls,raw,,,c_824
+f_951-1000,vārīts,boiled,,,c_823
+f_951-1000,kautrīgs,shy,,,c_870
+f_951-1000,mantkārīgs,greedy,,,c_867
+f_951-1000,stingrs,strict,,,c_860
+f_951-1000,kurls,deaf,,,c_851
+food,ola,egg,,F,c_1289
+food,siers,cheese,,M,c_1282
+food,piens,milk,,M,c_1281
+food,zivs,fish,to eat,F,c_3780
+food,gaļa,meat,,F,c_3779
+food,kauls,bone,food,M,c_1322
+food,eļļa,oil,,F,c_3795
+food,maize,bread,,F,c_1433
+food,cukurs,sugar,,M,c_1424
+food,šokolāde,chocolate,,F,c_1484
+food,konfekte,candy,,F,c_1477
+food,kūka,cake,,F,c_1468
+food,ūdens,water,,M,c_1492
+food,kafija,coffee,,F,c_1495
+food,tēja,tea,,F,c_1496
+food,alus,beer,,M,c_1521
+food,vīns,wine,,M,c_1512
+food,salāti,salad,,M,c_1530
+food,zupa,soup,,F,c_1531
+food,saldais ēdiens,dessert,,M,c_1532
+food,brokastis,breakfast,,F,c_1537
+food,pusdienas,lunch,,F,c_1538
+food,vakariņas,dinner,,F,c_1539
+food,pica,pizza,,F,c_1561
+food,saldējums,ice cream,,M,c_1286
+food,sviests,butter,,M,c_1284
+food,jogurts,yoghurt,,M,c_1283
+food,tuncis,tuna,,M,c_1318
+food,lasis,salmon,,M,c_1317
+food,šķiņķis,ham,,M,c_1308
+food,bekons,bacon,,M,c_1306
+food,desa,sausage,,F,c_1304
+food,tītara gaļa,turkey,,F,c_1303
+food,vistas gaļa,chicken,meat,F,c_1302
+food,liellopa gaļa,beef,,F,c_1301
+food,cūkgaļa,pork,,F,c_1300
+food,jēra gaļa,lamb,,F,c_1299
+food,ķirbis,pumpkin,,M,c_1355
+food,sēne,mushroom,,F,c_1354
+food,trifele,truffle,,F,c_1353
+food,ķiploks,garlic,,M,c_1352
+food,puravs,leek,,M,c_1351
+food,ingvers,ginger,,M,c_1349
+food,baklažāns,aubergine,,M,c_1348
+food,saldais kartupelis,sweet potato,,M,c_1346
+food,burkāns,carrot,,M,c_1345
+food,gurķis,cucumber,,M,c_1343
+food,čili,chili,,M,c_1341
+food,paprika,pepper,vegetable,F,c_1340
+food,sīpols,onion,,M,c_1339
+food,kartupelis,potato,,M,c_1338
+food,ziedkāposts,cauliflower,,M,c_1337
+food,kāposts,cabbage,,M,c_1335
+food,brokolis,broccoli,,M,c_1334
+food,lapu salāti,lettuce,,M,c_1333
+food,spināti,spinach,,M,c_1331
+food,bambuss,bamboo,food,M,c_1328
+food,kukurūza,corn,,F,c_1326
+food,selerija,celery,,F,c_1325
+food,zirnis,pea,,M,c_1324
+food,pupa,bean,,F,c_1323
+food,bumbieris,pear,,M,c_3785
+food,ābols,apple,,M,c_3784
+food,olīva,olive,,F,c_1394
+food,vīģe,fig,,F,c_1392
+food,datele,date,food,F,c_1391
+food,kokosrieksts,coconut,,M,c_1390
+food,mandele,almond,,F,c_1389
+food,lazdu rieksts,hazelnut,,M,c_1387
+food,zemesrieksts,peanut,,M,c_1386
+food,banāns,banana,,M,c_1383
+food,mango,mango,,M,c_1382
+food,kivi,kiwi,,M,c_1379
+food,avokado,avocado,,M,c_1378
+food,ananass,pineapple,,M,c_1377
+food,arbūzs,water melon,,M,c_1376
+food,vīnoga,grape,,F,c_1375
+food,melone,sugar melon,,F,c_1374
+food,avene,raspberry,,F,c_1372
+food,mellene,blueberry,,F,c_1371
+food,zemene,strawberry,,F,c_1368
+food,ķirsis,cherry,,M,c_1367
+food,plūme,plum,,F,c_1366
+food,aprikoze,apricot,,F,c_1365
+food,persiks,peach,,M,c_1364
+food,citrons,lemon,,M,c_1361
+food,greipfrūts,grapefruit,,M,c_1359
+food,apelsīns,orange,food,M,c_1358
+food,tomāts,tomato,,M,c_1347
+food,piparmētra,mint,,F,c_1409
+food,citronzāle,lemongrass,,F,c_1406
+food,kanēlis,cinnamon,,M,c_1405
+food,vaniļa,vanilla,,F,c_1402
+food,sāls,salt,,M,c_1401
+food,pipars,pepper,spice,M,c_1400
+food,karijs,curry,,M,c_1399
+food,tabaka,tobacco,,F,c_1446
+food,tofu,tofu,,M,c_1441
+food,etiķis,vinegar,,M,c_1437
+food,nūdele,noodle,,F,c_1436
+food,sojas piens,soy milk,,M,c_1430
+food,milti,flour,,M,c_1429
+food,rīsi,rice,,M,c_1421
+food,auzas,oat,,F,c_1420
+food,kvieši,wheat,,M,c_1419
+food,soja,soy,,F,c_1418
+food,rieksts,nut,,M,c_1462
+food,medus,honey,,M,c_1448
+food,ievārījums,jam,,M,c_1447
+food,košļājamā gumija,chewing gum,,F,c_1486
+food,pankūka,pancake,,F,c_1479
+food,cepums,cookie,,M,c_1475
+food,pudiņš,pudding,,M,c_1470
+food,mafins,muffin,,M,c_1469
+food,virtulis,doughnut,,M,c_1464
+food,enerģijas dzēriens,energy drink,,M,c_1511
+food,apelsīnu sula,orange juice,,F,c_1509
+food,ābolu sula,apple juice,,F,c_1508
+food,piena kokteilis,milkshake,,M,c_1507
+food,kola,coke,,F,c_1506
+food,karstā šokolāde,hot chocolate,,F,c_1500
+food,kokteilis,cocktail,,M,c_1524
+food,rums,rum,,M,c_1518
+food,viskijs,whiskey,,M,c_1517
+food,degvīns,vodka,,M,c_1516
+food,ēdienkarte,menu,,F,c_1547
+food,jūras veltes,seafood,,F,c_1544
+food,spageti,spaghetti,,M,c_1557
+food,suši,sushi,,M,c_1570
+food,popkorns,popcorn,,M,c_1597
+food,čipsi,chips,,M,c_1596
+food,vistas spārniņi,chicken wings,,M,c_1593
+food,frī kartupeļi,French fries,,M,c_1592
+food,sinepes,mustard,,F,c_1551
+food,majonēze,mayonnaise,,F,c_1591
+food,tomātu mērce,tomato sauce,,F,c_1590
+food,sviestmaize,sandwich,,F,c_1585
+food,hotdogs,hot dog,,M,c_1584
+food,burgers,burger,,M,c_1581
+hospital,nelaimes gadījums,accident,,M,c_3164
+hospital,pacients,patient,,M,c_3087
+hospital,operācija,surgery,,F,c_3088
+hospital,tablete,pill,,F,c_3229
+hospital,drudzis,fever,,M,c_3111
+hospital,klepus,cough,,M,c_3115
+hospital,neatliekamās medicīniskās palīdzības telpa,emergency room,,F,c_3086
+hospital,intensīvās terapijas nodaļa,intensive care unit,,F,c_3084
+hospital,uzgaidāmā telpa,waiting room,,F,c_3079
+hospital,aspirīns,aspirin,,M,c_3237
+hospital,miega zāles,sleeping pill,,F,c_3236
+hospital,derīguma termiņš,expiry date,,M,c_3235
+hospital,deva,dosage,,F,c_3234
+hospital,klepus sīrups,cough syrup,,M,c_3233
+hospital,blakusefekts,side effect,,M,c_3232
+hospital,insulīns,insulin,,M,c_3231
+hospital,pulveris,powder,,M,c_3230
+hospital,kapsula,capsule,,F,c_3228
+hospital,vitamīns,vitamin,,M,c_3227
+hospital,pretsāpju līdzeklis,painkiller,,M,c_3223
+hospital,antibiotikas,antibiotics,,F,c_3222
+hospital,baktērija,bacterium,,F,c_3107
+hospital,vīruss,virus,,M,c_3106
+hospital,sirdstrieka,heart attack,,F,c_3105
+hospital,caureja,diarrhea,,F,c_3102
+hospital,diabēts,diabetes,,M,c_3101
+hospital,insults,stroke,,M,c_3100
+hospital,astma,asthma,,F,c_3099
+hospital,vēzis,cancer,,M,c_3098
+hospital,gripa,flu,,F,c_3094
+hospital,zobu sāpes,toothache,,F,c_3128
+hospital,saules apdegums,sunburn,,M,c_3127
+hospital,iekaisis kakls,sore throat,,M,c_3125
+hospital,vēdersāpes,stomach ache,,F,c_3123
+hospital,infekcija,infection,,F,c_3122
+hospital,alerģija,allergy,,F,c_3121
+hospital,krampji,cramp,,M,c_3117
+hospital,galvassāpes,headache,,F,c_3112
+hospital,šļirce,syringe,tool,F,c_3153
+hospital,kruķis,crutch,,M,c_3147
+hospital,rentgena uzņēmums,X-ray photograph,,M,c_3146
+hospital,ultraskaņas iekārta,ultrasound machine,,F,c_3145
+hospital,plāksteris,plaster,,M,c_3144
+hospital,ratiņkrēsls,wheelchair,,M,c_3142
+hospital,ģipsis,cast,,M,c_3135
+hospital,pulss,pulse,,M,c_3173
+hospital,ievainojums,injury,,M,c_3172
+hospital,ārkārtas gadījums,emergency,,M,c_3171
+hospital,smadzeņu satricinājums,concussion,,M,c_3169
+hospital,apdegums,burn,,M,c_3162
+hospital,lūzums,fracture,,M,c_3158
+hospital,kontracepcijas tablete,birth control pill,,F,c_3219
+hospital,grūtniecības tests,pregnancy test,,M,c_3207
+house,durvis,door,,F,c_1098
+house,virtuve,kitchen,,F,c_1089
+house,vannas istaba,bathroom,,F,c_1096
+house,dzīvojamā istaba,living room,,F,c_1087
+house,guļamistaba,bedroom,,F,c_1088
+house,dārzs,garden,,M,c_1110
+house,garāža,garage,,F,c_1109
+house,siena,wall,,F,c_1106
+house,pagrabs,basement,,M,c_1102
+house,tualete,toilet,at home,F,c_1100
+house,kāpnes,stairs,,F,c_1095
+house,jumts,roof,,M,c_1093
+house,logs,window,building,M,c_1092
+house,nazis,knife,,M,c_1175
+house,tase,cup,for hot drinks,F,c_1172
+house,glāze,glass,,F,c_1167
+house,šķīvis,plate,,M,c_1166
+house,krūze,cup,for cold drinks,F,c_1119
+house,miskaste,garbage bin,,F,c_1139
+house,bļoda,bowl,,F,c_1168
+house,rakstāmgalds,desk,,M,c_1194
+house,gulta,bed,,F,c_1190
+house,spogulis,mirror,,M,c_1126
+house,duša,shower,,F,c_1215
+house,dīvāns,sofa,,M,c_1129
+house,bilde,picture,,F,c_1136
+house,pulkstenis,clock,,M,c_1137
+house,galds,table,,M,c_1234
+house,krēsls,chair,,M,c_1235
+house,kaimiņš,neighbour,,M,c_1280
+house,lifts,elevator,,M,c_1114
+house,balkons,balcony,,M,c_1111
+house,bēniņi,attic,,M,c_1103
+house,skurstenis,chimney,,M,c_1081
+house,koka karote,wooden spoon,,F,c_1184
+house,irbulītis,chopstick,,M,c_1179
+house,galda piederumi,cutlery,,M,c_1178
+house,karote,spoon,,F,c_1177
+house,dakša,fork,,F,c_1176
+house,smeļamais kauss,ladle,,M,c_1171
+house,katls,pot,,M,c_1170
+house,panna,pan,,F,c_1169
+house,spuldze,light bulb,,F,c_1138
+house,grāmatu plaukts,bookshelf,,M,c_1206
+house,aizkari,curtain,,M,c_1204
+house,matracis,mattress,,M,c_1199
+house,spilvens,pillow,,M,c_1198
+house,sega,blanket,,F,c_1197
+house,plaukts,shelf,,M,c_1196
+house,atvilktne,drawer,,F,c_1192
+house,drēbju skapis,wardrobe,,M,c_1191
+house,spainis,bucket,,M,c_1233
+house,slota,broom,,F,c_1231
+house,svari,scale,,M,c_1226
+house,veļas grozs,laundry basket,,M,c_1225
+house,vanna,bathtub,,F,c_1220
+house,vannas dvielis,bath towel,,M,c_1219
+house,ziepes,soap,,F,c_1217
+house,tualetes papīrs,toilet paper,,M,c_1213
+house,dvielis,towel,,M,c_1125
+house,izlietne,basin,,F,c_1124
+house,trepes,ladder,,F,c_1270
+house,pastkastīte,mailbox,for letters,F,c_1253
+house,žogs,fence,,M,c_1252
+jobs,ārsts,doctor,,M,c_3313
+jobs,medmāsa,nurse,,F,c_3314
+jobs,policists,policeman,,M,c_3317
+jobs,prezidents,president,of a state,M,c_3327
+jobs,kapteinis,captain,,M,c_3310
+jobs,detektīvs,detective,,M,c_3319
+jobs,pilots,pilot,,M,c_3302
+jobs,profesors,professor,,M,c_3301
+jobs,skolotājs,teacher,,M,c_3298
+jobs,advokāts,lawyer,,M,c_3292
+jobs,sekretāre,secretary,,F,c_3290
+jobs,asistents,assistant,,M,c_3289
+jobs,tiesnesis,judge,,M,c_3288
+jobs,vadītājs,manager,,M,c_3285
+jobs,pavārs,cook,,M,c_3359
+jobs,taksometra vadītājs,taxi driver,,M,c_3358
+jobs,autobusa vadītājs,bus driver,,M,c_3356
+jobs,modele,model,,F,c_3380
+jobs,mākslinieks,artist,,M,c_3378
+jobs,premjerministrs,prime minister,,M,c_3325
+jobs,farmaceits,pharmacist,,M,c_3320
+jobs,ugunsdzēsējs,firefighter,,M,c_3318
+jobs,zobārsts,dentist,,M,c_3315
+jobs,uzņēmējs,entrepreneur,,M,c_3311
+jobs,politiķis,politician,,M,c_3307
+jobs,programmētājs,programmer,,M,c_3306
+jobs,stjuarte,stewardess,,F,c_3303
+jobs,zinātnieks,scientist,,M,c_3300
+jobs,bērnudārza audzinātāja,kindergarten teacher,,F,c_3299
+jobs,arhitekts,architect,,M,c_3296
+jobs,grāmatvedis,accountant,,M,c_3294
+jobs,konsultants,consultant,,M,c_3293
+jobs,prokurors,prosecutor,,M,c_3291
+jobs,ģenerāldirektors,general manager,,M,c_3286
+jobs,miesassargs,bodyguard,,M,c_3365
+jobs,saimnieks,landlord,,M,c_3364
+jobs,viesmīlis,waiter,,M,c_3360
+jobs,apsargs,security guard,,M,c_3355
+jobs,karavīrs,soldier,,M,c_3353
+jobs,zvejnieks,fisherman,,M,c_3348
+jobs,apkopējs,cleaner,,M,c_3346
+jobs,santehniķis,plumber,,M,c_3344
+jobs,elektriķis,electrician,,M,c_3343
+jobs,lauksaimnieks,farmer,,M,c_3340
+jobs,administrators,receptionist,,M,c_3338
+jobs,pastnieks,postman,,M,c_3337
+jobs,kasieris,cashier,,M,c_3336
+jobs,frizieris,hairdresser,,M,c_3329
+jobs,autors,author,,M,c_3401
+jobs,žurnālists,journalist,,M,c_3396
+jobs,fotogrāfs,photographer,,M,c_3395
+jobs,pludmales glābējs,lifeguard,,M,c_3383
+jobs,dziedātājs,singer,,M,c_3377
+jobs,mūziķis,musician,,M,c_3374
+jobs,aktieris,actor,,M,c_3373
+jobs,reportieris,reporter,,M,c_3371
+jobs,treneris,coach,sport,M,c_3369
+jobs,tiesnesis,referee,,M,c_3368
+nature,pelni,ash,,M,c_2351
+nature,uguns,fire,general,F,c_2347
+nature,dimants,diamond,,M,c_2339
+nature,mēness,moon,,M,c_2364
+nature,saule,sun,,F,c_2354
+nature,zvaigzne,star,,F,c_2353
+nature,planēta,planet,,F,c_2352
+nature,krasts,coast,,M,c_2444
+nature,ezers,lake,,M,c_2442
+nature,mežs,forest,,M,c_2437
+nature,tuksnesis,desert,dry place,M,c_2436
+nature,paugurs,hill,,M,c_2432
+nature,akmens,rock,stone,M,c_2431
+nature,upe,river,,F,c_2427
+nature,ieleja,valley,,F,c_2426
+nature,kalns,mountain,,M,c_2417
+nature,sala,island,,F,c_2412
+nature,okeāns,ocean,,M,c_2411
+nature,jūra,sea,,F,c_2410
+nature,ledus,ice,,M,c_2465
+nature,sniegs,snow,,M,c_2464
+nature,vētra,storm,,F,c_2460
+nature,lietus,rain,,M,c_2450
+nature,vējš,wind,,M,c_2449
+nature,koks,tree,,M,c_2477
+nature,zāle,grass,,F,c_2508
+nature,roze,rose,,F,c_2503
+nature,puķe,flower,,F,c_2495
+nature,metāls,metal,,M,c_2531
+nature,augsne,soil,,F,c_2348
+nature,lava,lava,,F,c_2349
+nature,ogle,coal,,F,c_2336
+nature,smiltis,sand,,F,c_2334
+nature,māls,clay,,M,c_2333
+nature,raķete,rocket,,F,c_2378
+nature,satelīts,satellite,,M,c_2375
+nature,galaktika,galaxy,,F,c_2367
+nature,asteroīds,asteroid,,M,c_2366
+nature,kontinents,continent,,M,c_2408
+nature,ekvators,equator,,M,c_2390
+nature,Dienvidpols,South Pole,,M,c_2384
+nature,Ziemeļpols,North Pole,,M,c_2383
+nature,strauts,stream,,M,c_2441
+nature,lietus mežs,rainforest,,M,c_2440
+nature,ala,cave,,F,c_2435
+nature,ūdenskritums,waterfall,,M,c_2430
+nature,krasts,shore,,M,c_2429
+nature,šļūdonis,glacier,,M,c_2424
+nature,zemestrīce,earthquake,,F,c_2422
+nature,krāteris,crater,,M,c_2421
+nature,vulkāns,volcano,,M,c_2419
+nature,atmosfēra,atmosphere,,F,c_2414
+nature,plūdi,flood,,M,c_2466
+nature,migla,fog,,F,c_2462
+nature,varavīksne,rainbow,,F,c_2461
+nature,pērkons,thunder,,M,c_2459
+nature,zibens,lightning,,M,c_2458
+nature,negaiss,thunderstorm,,M,c_2457
+nature,temperatūra,temperature,,F,c_2454
+nature,taifūns,typhoon,,M,c_2453
+nature,viesuļvētra,hurricane,,F,c_2452
+nature,mākonis,cloud,,M,c_2451
+nature,zars,branch,,M,c_2481
+nature,lapa,leaf,,F,c_2480
+nature,sakne,root,,F,c_2479
+nature,stumbrs,trunk,,M,c_2478
+nature,sēkla,seed,,F,c_2498
+nature,plastmasa,plastic,,F,c_3026
+nature,oglekļa dioksīds,carbon dioxide,,M,c_2546
+nature,atoms,atom,,M,c_2527
+nature,dzelzs,iron,,M,c_2575
+nature,skābeklis,oxygen,,M,c_2557
+nature,zelts,gold,,M,c_2628
+nature,sudrabs,silver,,M,c_2596
+numbers,nulle,0,,,c_454
+numbers,viens,1,,,c_455
+numbers,divi,2,,,c_456
+numbers,trīs,3,,,c_457
+numbers,četri,4,,,c_458
+numbers,pieci,5,,,c_459
+numbers,seši,6,,,c_460
+numbers,septiņi,7,,,c_461
+numbers,astoņi,8,,,c_462
+numbers,deviņi,9,,,c_463
+numbers,desmit,10,,,c_464
+numbers,vienpadsmit,11,,,c_465
+numbers,divpadsmit,12,,,c_466
+numbers,trīspadsmit,13,,,c_467
+numbers,četrpadsmit,14,,,c_468
+numbers,piecpadsmit,15,,,c_469
+numbers,sešpadsmit,16,,,c_470
+numbers,septiņpadsmit,17,,,c_471
+numbers,astoņpadsmit,18,,,c_472
+numbers,deviņpadsmit,19,,,c_473
+numbers,divdesmit,20,,,c_474
+numbers,divdesmit viens,21,,,c_475
+numbers,divdesmit divi,22,,,c_476
+numbers,divdesmit seši,26,,,c_477
+numbers,trīsdesmit,30,,,c_478
+numbers,trīsdesmit viens,31,,,c_479
+numbers,trīsdesmit trīs,33,,,c_480
+numbers,trīsdesmit septiņi,37,,,c_481
+numbers,četrdesmit,40,,,c_482
+numbers,četrdesmit viens,41,,,c_483
+numbers,četrdesmit četri,44,,,c_484
+numbers,četrdesmit astoņi,48,,,c_485
+numbers,piecdesmit,50,,,c_486
+numbers,piecdesmit viens,51,,,c_487
+numbers,piecdesmit pieci,55,,,c_488
+numbers,piecdesmit deviņi,59,,,c_489
+numbers,sešdesmit,60,,,c_490
+numbers,sešdesmit viens,61,,,c_491
+numbers,sešdesmit divi,62,,,c_492
+numbers,sešdesmit seši,66,,,c_493
+numbers,septiņdesmit,70,,,c_494
+numbers,septiņdesmit viens,71,,,c_495
+numbers,septiņdesmit trīs,73,,,c_496
+numbers,septiņdesmit septiņi,77,,,c_497
+numbers,astoņdesmit,80,,,c_498
+numbers,astoņdesmit viens,81,,,c_499
+numbers,astoņdesmit četri,84,,,c_500
+numbers,astoņdesmit astoņi,88,,,c_501
+numbers,deviņdesmit,90,,,c_502
+numbers,deviņdesmit viens,91,,,c_503
+numbers,deviņdesmit pieci,95,,,c_504
+numbers,deviņdesmit deviņi,99,,,c_505
+numbers,viens simts,100,,,c_506
+numbers,simtu viens,101,,,c_507
+numbers,simtu pieci,105,,,c_508
+numbers,simtu desmit,110,,,c_509
+numbers,simtu piecdesmit viens,151,,,c_510
+numbers,divi simti,200,,,c_511
+numbers,divi simti divi,202,,,c_512
+numbers,divi simti seši,206,,,c_513
+numbers,divi simti divdesmit,220,,,c_514
+numbers,divi simti sešdesmit divi,262,,,c_515
+numbers,trīs simti,300,,,c_516
+numbers,trīs simti trīs,303,,,c_517
+numbers,trīs simti septiņi,307,,,c_518
+numbers,trīs simti trīsdesmit,330,,,c_519
+numbers,trīs simti septiņdesmit trīs,373,,,c_520
+numbers,četri simti,400,,,c_521
+numbers,četri simti četri,404,,,c_522
+numbers,četri simti astoņi,408,,,c_523
+numbers,četri simti četrdesmit,440,,,c_524
+numbers,četri simti astoņdesmit četri,484,,,c_525
+numbers,pieci simti,500,,,c_526
+numbers,pieci simti pieci,505,,,c_527
+numbers,pieci simti deviņi,509,,,c_528
+numbers,pieci simti piecdesmit,550,,,c_529
+numbers,pieci simti deviņdesmit pieci,595,,,c_530
+numbers,seši simti,600,,,c_531
+numbers,seši simti viens,601,,,c_532
+numbers,seši simti seši,606,,,c_533
+numbers,seši simti sešpadsmit,616,,,c_534
+numbers,seši simti sešdesmit,660,,,c_535
+numbers,septiņi simti,700,,,c_536
+numbers,septiņi simti divi,702,,,c_537
+numbers,septiņi simti septiņi,707,,,c_538
+numbers,septiņi simti divdesmit septiņi,727,,,c_539
+numbers,septiņi simti septiņdesmit,770,,,c_540
+numbers,astoņi simti,800,,,c_541
+numbers,astoņi simti trīs,803,,,c_542
+numbers,astoņi simti astoņi,808,,,c_543
+numbers,astoņi simti trīsdesmit astoņi,838,,,c_544
+numbers,astoņi simti astoņdesmit,880,,,c_545
+numbers,deviņi simti,900,,,c_546
+numbers,deviņi simti četri,904,,,c_547
+numbers,deviņi simti deviņi,909,,,c_548
+numbers,deviņi simti četrdesmit deviņi,949,,,c_549
+numbers,deviņi simti deviņdesmit,990,,,c_550
+numbers,viens tūkstotis,1000,,,c_551
+numbers,tūkstoš viens,1001,,,c_552
+numbers,tūkstoš divpadsmit,1012,,,c_553
+numbers,tūkstoš divi simti trīsdesmit četri,1234,,,c_554
+numbers,divi tūkstoši,2000,,,c_555
+numbers,divi tūkstoši divi,2002,,,c_556
+numbers,divi tūkstoši divdesmit trīs,2023,,,c_557
+numbers,divi tūkstoši trīs simti četrdesmit pieci,2345,,,c_558
+numbers,trīs tūkstoši,3000,,,c_559
+numbers,trīs tūkstoši trīs,3003,,,c_560
+numbers,četri tūkstoši,4000,,,c_563
+numbers,četri tūkstoši četrdesmit pieci,4045,,,c_565
+numbers,pieci tūkstoši,5000,,,c_567
+numbers,pieci tūkstoši seši simti septiņdesmit astoņi,5678,,,c_570
+numbers,seši tūkstoši,6000,,,c_571
+numbers,septiņi tūkstoši,7000,,,c_575
+numbers,septiņi tūkstoši astoņi simti deviņdesmit,7890,,,c_578
+numbers,astoņi tūkstoši,8000,,,c_579
+numbers,astoņi tūkstoši deviņi simti viens,8901,,,c_582
+numbers,deviņi tūkstoši,9000,,,c_583
+numbers,deviņi tūkstoši deviņdesmit,9090,,,c_586
+numbers,desmit tūkstoši,10.000,,,c_587
+numbers,desmit tūkstoši viens,10.001,,,c_588
+numbers,divdesmit tūkstoši divdesmit,20.020,,,c_589
+numbers,trīsdesmit tūkstoši trīs simti,30.300,,,c_590
+numbers,četrdesmit četri tūkstoši,44.000,,,c_591
+numbers,simts tūkstoši,100.000,,,c_592
+numbers,pieci simti tūkstoši,500.000,,,c_593
+numbers,viens miljons,1.000.000,,,c_594
+numbers,seši miljoni,6.000.000,,,c_595
+numbers,desmit miljoni,10.000.000,,,c_596
+numbers,septiņdesmit miljoni,70.000.000,,,c_597
+numbers,simts miljoni,100.000.000,,,c_598
+numbers,astoņi simti miljoni,800.000.000,,,c_599
+numbers,viens miljards,1.000.000.000,,,c_600
+numbers,deviņi miljardi,9.000.000.000,,,c_601
+numbers,desmit miljardi,10.000.000.000,,,c_602
+numbers,divdesmit miljardi,20.000.000.000,,,c_603
+numbers,simts miljardi,100.000.000.000,,,c_604
+numbers,trīs simti miljardi,300.000.000.000,,,c_605
+numbers,viens triljons,1.000.000.000.000,,,c_606
+school,grāmata,book,,F,c_2166
+school,bibliotēka,library,,F,c_2162
+school,mājas darbs,homework,,M,c_2157
+school,eksāmens,exam,,M,c_2156
+school,stunda,lesson,,F,c_2155
+school,zinātne,science,,F,c_2168
+school,vēsture,history,,F,c_2167
+school,māksla,art,,F,c_2171
+school,pildspalva,pen,,F,c_2190
+school,zīmulis,pencil,,M,c_2188
+school,pirmais,first,,M,c_2217
+school,otrais,second,2nd,M,c_2218
+school,trešais,third,,M,c_2219
+school,ceturtais,fourth,,M,c_2220
+school,pētniecība,research,,F,c_2292
+school,grāds,degree,,M,c_2290
+school,sporta laukums,sports ground,,M,c_2163
+school,vārdnīca,dictionary,,F,c_2161
+school,semestris,term,,M,c_2160
+school,klade,notebook,,F,c_2154
+school,ģeometrija,geometry,,F,c_3783
+school,politika,politics,,F,c_3768
+school,filozofija,philosophy,,F,c_3767
+school,ekonomika,economics,,F,c_3766
+school,sports,physical education,,M,c_2185
+school,bioloģija,biology,,F,c_2184
+school,matemātika,mathematics,,F,c_2182
+school,ģeogrāfija,geography,,F,c_2181
+school,literatūra,literature,,F,c_2180
+school,ķīmija,chemistry,,F,c_2170
+school,fizika,physics,,F,c_2169
+school,lineāls,ruler,,M,c_2201
+school,dzēšgumija,rubber,,F,c_2200
+school,šķēres,scissors,,F,c_2194
+school,līmlente,adhesive tape,,F,c_2192
+school,līme,glue,,F,c_2191
+school,lodīšu pildspalva,ball pen,,F,c_2189
+school,saspraude,paperclip,,F,c_2187
+school,trīs procenti,3%,,,c_2214
+school,simts procenti,100%,,,c_3787
+school,nulle procentu,0%,,,c_3786
+school,kubikmetrs,cubic meter,,M,c_2228
+school,kvadrātmetrs,square meter,,M,c_2227
+school,jūdze,mile,,F,c_2226
+school,metrs,meter,,M,c_2225
+school,milimetrs,millimeter,,M,c_2221
+school,centimetrs,centimeter,,M,c_2222
+school,decimetrs,decimeter,,M,c_2223
+school,saskaitīšana,addition,,F,c_2206
+school,atņemšana,subtraction,,F,c_2207
+school,reizināšana,multiplication,,F,c_2208
+school,dalīšana,division,,F,c_2209
+school,laukums,area,,M,c_2254
+school,tilpums,volume,,M,c_2253
+school,taisnstūris,rectangle,,M,c_2238
+school,kvadrāts,square,shape,M,c_2237
+school,trijstūris,triangle,,M,c_2236
+school,aplis,circle,,M,c_2231
+school,litrs,liter,,M,c_2274
+school,mililitrs,milliliter,,M,c_2273
+school,tonna,ton,,F,c_2271
+school,kilograms,kilogram,,M,c_2268
+school,grams,gram,,M,c_2267
+school,magnēts,magnet,,M,c_2263
+school,mikroskops,microscope,,M,c_2262
+school,piltuve,funnel,,F,c_2260
+school,laboratorija,laboratory,,F,c_2259
+school,lekcija,lecture,,F,c_2293
+sport,vingrošana,gymnastics,,F,c_141
+sport,teniss,tennis,,M,c_138
+sport,skriešana,running,,F,c_129
+sport,riteņbraukšana,cycling,,F,c_122
+sport,golfs,golf,,M,c_125
+sport,futbols,football,,M,c_158
+sport,basketbols,basketball,,M,c_155
+sport,peldēšana,swimming,,F,c_208
+sport,niršana,diving,under the water,F,c_169
+sport,pārgājiens,hiking,,M,c_191
+sport,maratons,marathon,,M,c_215
+sport,triatlons,triathlon,,M,c_140
+sport,galda teniss,table tennis,,M,c_139
+sport,svarcelšana,weightlifting,,F,c_124
+sport,bokss,boxing,,M,c_121
+sport,badmintons,badminton,,M,c_118
+sport,daiļslidošana,figure skating,,F,c_224
+sport,snovbords,snowboarding,,M,c_151
+sport,slēpošana,skiing,,F,c_150
+sport,distanču slēpošana,cross-country skiing,,F,c_147
+sport,hokejs,ice hockey,,M,c_142
+sport,volejbols,volleyball,,M,c_162
+sport,rokasbumba,handball,,F,c_229
+sport,pludmales volejbols,beach volleyball,,M,c_156
+sport,regbijs,rugby,,M,c_161
+sport,krikets,cricket,,M,c_157
+sport,beisbols,baseball,,M,c_154
+sport,amerikāņu futbols,American football,,M,c_152
+sport,ūdenspolo,water polo,,M,c_171
+sport,daiļlēkšana,diving,into the water,F,c_232
+sport,sērfings,surfing,,M,c_168
+sport,burāšana,sailing,,F,c_167
+sport,airēšana,rowing,,F,c_166
+sport,joga,yoga,,F,c_240
+sport,dejas,dancing,,F,c_190
+sport,izpletņlēkšana,parachuting,,F,c_237
+sport,šahs,chess,,M,c_188
+sport,pokers,poker,,M,c_187
+sport,boulings,bowling,,M,c_182
+sport,balets,ballet,,M,c_178
+transportation,automašīna,car,,F,k_81
+transportation,autobuss,bus,,M,c_1849
+transportation,vilciens,train,,M,c_1869
+transportation,vilciena stacija,train station,,F,c_1851
+transportation,autobusa pietura,bus stop,,F,c_3762
+transportation,lidmašīna,plane,,F,c_1975
+transportation,kuģis,ship,,M,c_1974
+transportation,kravas automašīna,lorry,,F,c_1998
+transportation,velosipēds,bicycle,,M,c_1971
+transportation,motocikls,motorcycle,,M,c_1970
+transportation,taksometrs,taxi,,M,c_1964
+transportation,luksofors,traffic light,,M,c_3793
+transportation,autostāvvieta,car park,,F,c_1948
+transportation,ceļš,road,,M,c_1934
+transportation,akumulators,battery,,M,c_1839
+transportation,dzinējs,motor,,M,c_1838
+transportation,drošības spilvens,airbag,,M,c_1833
+transportation,stūre,steering wheel,,F,c_1825
+transportation,drošības josta,seatbelt,,F,c_1819
+transportation,riepa,tyre,,F,c_1813
+transportation,aizmugurējais bagažnieks,rear trunk,,M,c_1806
+transportation,biļešu automāts,ticket vending machine,,M,c_1867
+transportation,biļešu kase,ticket office,,F,c_1866
+transportation,metro,subway,,M,c_1863
+transportation,ātrgaitas vilciens,high-speed train,,M,c_1862
+transportation,lokomotīve,locomotive,,F,c_1859
+transportation,tramvajs,tram,,M,c_1855
+transportation,skolas autobuss,school bus,,M,c_1854
+transportation,mikroautobuss,minibus,,M,c_1853
+transportation,lidosta,airport,,F,c_1898
+transportation,aviokompānija,airline,,F,c_1889
+transportation,helikopters,helicopter,,M,c_1888
+transportation,pirmā klase,first class,,F,c_1885
+transportation,ekonomiskā klase,economy class,,F,c_1884
+transportation,biznesa klase,business class,,F,c_1883
+transportation,glābšanas veste,life jacket,,F,c_1870
+transportation,konteiners,container,,M,c_1932
+transportation,zemūdene,submarine,,F,c_1922
+transportation,kruīza kuģis,cruise ship,,M,c_1924
+transportation,konteinerkuģis,container ship,,M,c_1921
+transportation,jahta,yacht,,F,c_1919
+transportation,prāmis,ferry,,M,c_1918
+transportation,osta,harbour,,F,c_1916
+transportation,glābšanas laiva,lifeboat,,F,c_1910
+transportation,radars,radar,,M,c_1907
+transportation,ielu apgaismojums,street light,,M,c_1961
+transportation,trotuārs,pavement,,M,c_1958
+transportation,degvielas uzpildes stacija,petrol station,,F,c_1954
+transportation,būvlaukums,construction site,,M,c_1952
+transportation,gājēju pāreja,pedestrian crossing,,F,c_1949
+transportation,sastrēgums,traffic jam,,M,c_1936
+transportation,automaģistrāle,motorway,,F,c_1935
+transportation,tanks,tank,,M,c_2001
+transportation,ekskavators,excavator,,M,c_1996
+transportation,traktors,tractor,,M,c_1994
+transportation,piekabe,trailer,,F,c_1982
+transportation,motorolleris,motor scooter,,M,c_1972
+transportation,trošu vagoniņš,cable car,,M,c_1966
+verbs,zināt,to know,,,c_902
+verbs,domāt,to think,,,c_896
+verbs,nākt,to come,,,c_895
+verbs,likt,to put,,,c_917
+verbs,ņemt,to take,,,c_916
+verbs,atrast,to find,,,c_910
+verbs,klausīties,to listen,,,c_941
+verbs,strādāt,to work,,,c_940
+verbs,runāt,to talk,,,c_938
+verbs,dot,to give,somebody something,,c_966
+verbs,patikt,to like,,,c_965
+verbs,palīdzēt,to help,,,c_962
+verbs,mīlēt,to love,,,c_961
+verbs,zvanīt,to call,,,c_1005
+verbs,gaidīt,to wait,,,c_1035
+verbs,stāvēt,to stand,,,c_907
+verbs,sēdēt,to sit,,,c_906
+verbs,aizvērt,to close,,,c_904
+verbs,atvērt,to open,e.g. a door,,c_903
+verbs,zaudēt,to lose,,,c_900
+verbs,uzvarēt,to win,,,c_899
+verbs,mirt,to die,,,c_898
+verbs,dzīvot,to live,,,c_897
+verbs,ieslēgt,to turn on,,,c_893
+verbs,izslēgt,to turn off,,,c_892
+verbs,nogalināt,to kill,,,c_919
+verbs,ievainot,to injure,,,c_918
+verbs,pieskarties,to touch,,,c_944
+verbs,skatīties,to watch,,,c_943
+verbs,dzert,to drink,,,c_935
+verbs,ēst,to eat,,,c_934
+verbs,iet,to walk,,,c_931
+verbs,satikt,to meet,,,c_972
+verbs,derēt,to bet,,,c_970
+verbs,skūpstīt,to kiss,,,c_969
+verbs,sekot,to follow,,,c_967
+verbs,precēt,to marry,,,c_964
+verbs,atbildēt,to answer,,,c_960
+verbs,jautāt,to ask,,,c_958
+verbs,vilkt,to pull,... open,,c_997
+verbs,grūst,to push,... open,,c_996
+verbs,spiest,to press,a button,,c_995
+verbs,sist,to hit,,,c_986
+verbs,ķert,to catch,,,c_985
+verbs,cīnīties,to fight,,,c_984
+verbs,mest,to throw,,,c_981
+verbs,skriet,to run,,,c_980
+verbs,lasīt,to read,,,c_1049
+verbs,rakstīt,to write,,,c_1048
+verbs,labot,to fix,,,c_1047
+verbs,skaitīt,to count,,,c_1043
+verbs,griezt,to cut,,,c_1042
+verbs,pārdot,to sell,,,c_1003
+verbs,pirkt,to buy,,,c_1002
+verbs,maksāt,to pay,,,c_1001
+verbs,mācīties,to study,,,c_998
+verbs,sapņot,to dream,,,c_1036
+verbs,gulēt,to sleep,,,c_1034
+verbs,spēlēt,to play,,,c_1032
+verbs,svinēt,to celebrate,,,c_1021
+verbs,baudīt,to enjoy,,,c_1013
+verbs,tīrīt,to clean,,,c_1007
+verbs,šaut,to shoot,,,c_926
+verbs,aizsargāt,to defend,,,c_922
+verbs,uzbrukt,to attack,,,c_921
+verbs,zagt,to steal,,,c_927
+verbs,degt,to burn,,,c_915
+verbs,glābt,to rescue,,,c_914
+verbs,lidot,to fly,,,c_912
+verbs,spļaut,to spit,,,c_953
+verbs,spert,to kick,,,c_951
+verbs,kost,to bite,,,c_947
+verbs,elpot,to breathe,,,c_945
+verbs,smaržot,to smell,,,c_942
+verbs,raudāt,to cry,,,c_937
+verbs,dziedāt,to sing,,,c_936
+verbs,smaidīt,to smile,,,c_933
+verbs,smieties,to laugh,,,c_932
+verbs,augt,to grow,,,c_930
+verbs,sarauties,to shrink,,,c_929
+verbs,strīdēties,to argue,,,c_976
+verbs,dalīties,to share,,,c_973
+verbs,barot,to feed,,,c_971
+verbs,slēpt,to hide,,,c_968
+verbs,brīdināt,to warn,,,c_959
+verbs,peldēt,to swim,,,c_979
+verbs,lēkt,to jump,,,c_983
+verbs,celt,to lift,,,c_991
+verbs,rakt,to dig,,,c_992
+verbs,piegādāt,to deliver,,,c_1052
+verbs,meklēt,to look for,,,c_1038
+verbs,vingrināties,to practice,,,c_1004
+verbs,ceļot,to travel,,,c_1033
+verbs,gleznot,to paint,,,c_1031
+verbs,atvērt,to open,unlock,,c_1020
+verbs,aizslēgt,to lock,,,c_1019
+verbs,mazgāt,to wash,,,c_1017
+verbs,lūgties,to pray,,,c_1016
+verbs,gatavot,to cook,,,c_1015
+verbs,vemt,to vomit,,,c_954
+verbs,kliegt,to shout,,,c_952
+verbs,citēt,to quote,,,c_1050
+verbs,drukāt,to print,,,c_1045
+verbs,rēķināt,to calculate,,,c_1039
+verbs,pelnīt,to earn,,,c_1037

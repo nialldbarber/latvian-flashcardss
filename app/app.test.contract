@@ -1,0 +1,502 @@
+test "an empty library offers to add a deck"
+  tap "tab-decks"
+  clock settle
+  expect tree has "empty"
+  tap "empty-add"
+  clock settle
+  expect tree has "title"
+
+test "a CSV becomes a deck"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/latvian.csv"
+  clock settle
+  expect text "file-name" == "latvian.csv"
+  type "title" "Basics"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  expect tree has "deck-1"
+  expect tree missing "empty"
+  expect state decks.0 .cards.2 .back == "please, you are welcome"
+
+test "a CSV with no cards is refused with a reason"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/empty.csv"
+  clock settle
+  type "title" "Nothing"
+  clock settle
+  tap "save"
+  clock data
+  expect text "hint" == "No cards found. Each row needs a front and a back, separated by a comma."
+  expect tree has "save"
+
+test "a new card shows Anki's first intervals, and Again brings it back after the others"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/latvian.csv"
+  clock settle
+  type "title" "Basics"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  expect text "today-1" == "4 new"
+  tap "study-1"
+  clock data
+  clock settle
+  expect text "left" == "4 new"
+  expect text "face" == "labdien"
+  tap "card"
+  clock settle
+  expect text "face" == "hello"
+  expect text "again-interval" == "< 1 min"
+  expect text "hard-interval" == "< 6 min"
+  expect text "good-interval" == "< 10 min"
+  expect text "easy-interval" == "4 d"
+  tap "again"
+  clock data
+  clock settle
+  expect text "left" == "1 learning · 3 new"
+  expect text "face" == "paldies"
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "left" == "1 learning · 2 new"
+  clock +60000
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "face" == "labdien"
+
+test "good twice graduates a card, and the deck is then done for today"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/latvian.csv"
+  clock settle
+  type "title" "Basics"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  tap "study-1"
+  clock data
+  clock settle
+  tap "card"
+  tap "good"
+  clock data
+  clock settle
+  expect text "left" == "1 learning · 3 new"
+  tap "card"
+  tap "easy"
+  clock data
+  tap "card"
+  tap "easy"
+  clock data
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "left" == "1 learning"
+  expect text "face" == "labdien"
+  tap "card"
+  expect text "good-interval" == "1 d"
+  tap "good"
+  clock data
+  clock settle
+  expect tree has "done"
+  expect text "left" == "Nothing due"
+  tap "finish"
+  clock settle
+  expect text "today-1" == "Done for today · 4 cards"
+
+test "a learnt card is due the next day with longer intervals, and a lapse relearns it"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/latvian.csv"
+  clock settle
+  type "title" "Basics"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  tap "study-1"
+  clock data
+  clock settle
+  tap "card"
+  tap "good"
+  clock data
+  tap "card"
+  tap "easy"
+  clock data
+  tap "card"
+  tap "easy"
+  clock data
+  tap "card"
+  tap "easy"
+  clock data
+  tap "card"
+  tap "good"
+  clock data
+  clock settle
+  tap "finish"
+  clock settle
+  clock +86400000
+  clock data
+  expect text "today-1" == "1 due"
+  reload
+  clock data
+  expect text "today-1" == "1 due"
+  tap "study-1"
+  clock data
+  clock settle
+  expect text "face" == "labdien"
+  tap "card"
+  expect text "again-interval" == "< 10 min"
+  expect text "hard-interval" == "2 d"
+  expect text "good-interval" == "3 d"
+  expect text "easy-interval" == "4 d"
+  tap "again"
+  clock data
+  clock settle
+  expect text "left" == "1 learning"
+  tap "card"
+  expect text "good-interval" == "1 d"
+
+test "the new-card limit is shared by all decks and kept"
+  tap "tab-decks"
+  clock settle
+  clock data
+  expect text "today-starter-1" == "10 new"
+  type "limit" "5"
+  clock data
+  expect text "today-starter-1" == "5 new"
+  expect text "today-starter-2" == "5 new"
+  tap "study-starter-1"
+  clock data
+  clock settle
+  expect text "left" == "5 new"
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "left" == "4 new"
+  back
+  clock settle
+  expect text "today-starter-2" == "4 new"
+  reload
+  clock data
+  expect state newPerDay == 5
+  expect text "today-starter-2" == "4 new"
+
+test "examples and the note show only on the answer side, and a card may have none"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/examples.csv"
+  clock settle
+  type "title" "Examples"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  expect state decks.0 .cards.0 .exampleLv == "Man ir vīrs, divi bērni un darbs."
+  expect state decks.0 .cards.1 .exampleLv == ""
+  tap "study-1"
+  clock data
+  clock settle
+  expect text "face" == "būt"
+  expect tree missing "example"
+  expect tree missing "note"
+  tap "card"
+  clock settle
+  expect text "face" == "to be; (man ir = I have)"
+  expect text "note" == "verb"
+  expect text "example-lv" == "Man ir vīrs, divi bērni un darbs."
+  expect text "example-en" == "I have a husband, two children and a job."
+  expect text "example-word" == "ir"
+  expect state decks.0 .cards.0 .exampleStart == 4
+  tap "easy"
+  clock data
+  clock settle
+  tap "card"
+  clock settle
+  expect text "face" == "yes"
+  expect text "note" == "particle"
+  expect tree missing "example"
+
+test "English first asks the back, hides the example until the answer, and is kept"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/examples.csv"
+  clock settle
+  type "title" "Examples"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  tap "study-1"
+  clock data
+  clock settle
+  tap "card"
+  clock settle
+  tap "en-first"
+  clock settle
+  expect text "face" == "to be; (man ir = I have)"
+  expect tree has "front-face"
+  expect tree missing "example"
+  tap "card"
+  clock settle
+  expect text "face" == "būt"
+  expect text "example-lv" == "Man ir vīrs, divi bērni un darbs."
+  reload
+  expect state reversed == true
+
+test "the starter decks ship with the app and can be studied"
+  tap "tab-decks"
+  clock settle
+  clock data
+  expect tree has "deck-starter-1"
+  expect tree has "deck-starter-4"
+  expect state starter.0 .cards.0 .front == "būt"
+  tap "study-starter-1"
+  clock data
+  clock settle
+  expect text "study-title" == "Basics"
+  expect text "left" == "10 new"
+  expect text "face" == "būt"
+  tap "card"
+  clock settle
+  expect text "example-lv" == "Iemesli var būt dažādi."
+  expect text "example-word" == "būt"
+
+test "a starter card's word can be heard, and in English-first only once it is the answer"
+  tap "tab-decks"
+  clock settle
+  tap "study-starter-1"
+  clock data
+  clock settle
+  expect tree has "say-word"
+  expect tree missing "say-sentence"
+  expect tree missing "player"
+  tap "say-word"
+  clock settle
+  expect tree has "player"
+  tap "en-first"
+  clock settle
+  expect tree missing "say-word"
+  tap "card"
+  clock settle
+  expect tree has "say-word"
+
+test "a CSV without the word's form shows its example unmarked"
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/unmarked.csv"
+  clock settle
+  type "title" "Plain"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  tap "study-1"
+  clock data
+  clock settle
+  tap "card"
+  clock settle
+  expect text "example-lv" == "Viņš saka paldies."
+  expect tree missing "example-word"
+
+test "cloze unlocks after learning and compares a wrong Latvian ending"
+  tap "tab-decks"
+  clock settle
+  tap "study-starter-1"
+  clock data
+  clock settle
+  tap "mode-cloze"
+  clock data
+  expect tree has "done"
+  tap "mode-word"
+  clock data
+  tap "card"
+  tap "easy"
+  clock data
+  tap "mode-cloze"
+  clock data
+  clock settle
+  expect tree has "sentence-card"
+  type "answer-input" "but"
+  tap "check-answer"
+  clock data
+  expect text "answer-result" == "Check the highlighted letters"
+  expect state checked.correct == false
+  tap "again"
+  clock data
+  expect tree has "answer-input"
+  reload
+  clock data
+  clock settle
+  expect state session.scope == "starter-1"
+  expect tree has "study-title"
+  expect tree has "card"
+
+test "Today counts what is due, studies it across kinds, and says when it is done"
+  clock data
+  expect text "due-total" == "10"
+  expect text "count-words" == "10"
+  expect text "count-songs" == "0"
+  expect tree missing "continue-song"
+  tap "tab-decks"
+  clock settle
+  type "limit" "5"
+  clock data
+  tap "tab-today"
+  clock settle
+  expect text "due-total" == "5"
+  tap "study-all"
+  clock data
+  clock settle
+  expect text "count" == "0 / 5"
+  expect text "heading" == "WORD · BASICS"
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "count" == "1 / 5"
+  expect text "heading" == "SENTENCE · FILL THE GAP · BASICS"
+  type "answer-input" "būt"
+  tap "check-answer"
+  clock data
+  clock settle
+  expect text "answer-result" == "Correct"
+  tap "good"
+  clock data
+  clock settle
+  expect text "heading" == "WORD · BASICS"
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "heading" == "WORD · BASICS"
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "heading" == "WORD · BASICS"
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "heading" == "SENTENCE · FILL THE GAP · BASICS"
+  type "answer-input" "būt"
+  tap "check-answer"
+  clock data
+  tap "easy"
+  clock data
+  clock settle
+  expect tree has "done"
+  tap "finish"
+  clock settle
+  expect tree has "all-done"
+  expect state overview.done == 6
+  expect state overview.streak == 1
+  tap "more-new"
+  clock data
+  clock settle
+  expect text "due-total" == "10"
+
+test "an empty song library says how songs are added, and grammar notes open"
+  tap "tab-songs"
+  clock settle
+  expect tree has "songs-empty"
+  tap "tab-grammar"
+  clock settle
+  tap "open-locative"
+  clock settle
+  expect text "note-title" == "Locative"
+  expect tree has "note-table"
+  expect state grammar.0 .id == "locative"
+
+test "an endings drill needs a learnt word, checks the form and links its note"
+  tap "tab-grammar"
+  clock settle
+  tap "start-endings"
+  clock data
+  clock settle
+  expect tree has "done"
+  back
+  clock settle
+  tap "tab-decks"
+  clock settle
+  tap "add-deck"
+  clock settle
+  tap "choose"
+  pick "csv" "fixtures/endings.csv"
+  clock settle
+  type "title" "Forms"
+  clock settle
+  tap "save"
+  clock data
+  clock settle
+  tap "study-1"
+  clock data
+  clock settle
+  tap "card"
+  tap "easy"
+  clock data
+  tap "card"
+  tap "easy"
+  clock data
+  clock settle
+  tap "finish"
+  clock settle
+  tap "tab-grammar"
+  clock settle
+  tap "start-endings"
+  clock data
+  clock settle
+  expect text "lemma" == "galds"
+  expect text "prompt" == "nominative plural"
+  type "answer-input" "galdi"
+  tap "check-answer"
+  clock data
+  clock settle
+  expect text "answer-result" == "Correct"
+  tap "good"
+  clock data
+  clock settle
+  expect text "lemma" == "galds"
+  expect text "prompt" == "genitive singular"
+  type "answer-input" "galdu"
+  tap "check-answer"
+  clock data
+  expect text "answer-result" == "Answer"
+  expect text "ending-answer" == "galda"
+  expect tree has "grammar-link"

@@ -1,0 +1,84 @@
+{
+  "source": "Standard Latvian paradigms written out by hand for words the starter decks teach, not generated from Tezaurs. They follow the six noun declensions and the three verb conjugations. Native-speaker review is pending (see tools/README.md).",
+  "nounOrder": ["nom-sg", "nom-pl", "gen-sg", "gen-pl", "dat-sg", "dat-pl", "acc-sg", "acc-pl", "loc-sg", "loc-pl"],
+  "verbOrder": ["pres-1sg", "pres-2sg", "pres-3", "pres-1pl", "pres-2pl"],
+  "nouns": [
+    { "lemma": "galds",   "gender": "masculine", "decl": 1, "f": "galds galdi galda galdu galdam galdiem galdu galdus galdā galdos" },
+    { "lemma": "zirgs",   "gender": "masculine", "decl": 1, "f": "zirgs zirgi zirga zirgu zirgam zirgiem zirgu zirgus zirgā zirgos" },
+    { "lemma": "vārds",   "gender": "masculine", "decl": 1, "f": "vārds vārdi vārda vārdu vārdam vārdiem vārdu vārdus vārdā vārdos" },
+    { "lemma": "darbs",   "gender": "masculine", "decl": 1, "f": "darbs darbi darba darbu darbam darbiem darbu darbus darbā darbos" },
+    { "lemma": "draugs",  "gender": "masculine", "decl": 1, "f": "draugs draugi drauga draugu draugam draugiem draugu draugus draugā draugos" },
+    { "lemma": "kaķis",   "gender": "masculine", "decl": 2, "f": "kaķis kaķi kaķa kaķu kaķim kaķiem kaķi kaķus kaķī kaķos" },
+    { "lemma": "brālis",  "gender": "masculine", "decl": 2, "f": "brālis brāļi brāļa brāļu brālim brāļiem brāli brāļus brālī brāļos" },
+    { "lemma": "skapis",  "gender": "masculine", "decl": 2, "f": "skapis skapji skapja skapju skapim skapjiem skapi skapjus skapī skapjos", "tableOnly": true },
+    { "lemma": "tirgus",  "gender": "masculine", "decl": 3, "f": "tirgus tirgi tirgus tirgu tirgum tirgiem tirgu tirgus tirgū tirgos" },
+    { "lemma": "māja",    "gender": "feminine",  "decl": 4, "f": "māja mājas mājas māju mājai mājām māju mājas mājā mājās" },
+    { "lemma": "grāmata", "gender": "feminine",  "decl": 4, "f": "grāmata grāmatas grāmatas grāmatu grāmatai grāmatām grāmatu grāmatas grāmatā grāmatās" },
+    { "lemma": "skola",   "gender": "feminine",  "decl": 4, "f": "skola skolas skolas skolu skolai skolām skolu skolas skolā skolās" },
+    { "lemma": "diena",   "gender": "feminine",  "decl": 4, "f": "diena dienas dienas dienu dienai dienām dienu dienas dienā dienās" },
+    { "lemma": "istaba",  "gender": "feminine",  "decl": 4, "f": "istaba istabas istabas istabu istabai istabām istabu istabas istabā istabās" },
+    { "lemma": "upe",     "gender": "feminine",  "decl": 5, "f": "upe upes upes upju upei upēm upi upes upē upēs" },
+    { "lemma": "pils",    "gender": "feminine",  "decl": 6, "f": "pils pilis pils pilu pilij pilīm pili pilis pilī pilīs" },
+    { "lemma": "nakts",   "gender": "feminine",  "decl": 6, "f": "nakts naktis nakts - naktij naktīm nakti naktis naktī naktīs" }
+  ],
+  "verbs": [
+    { "lemma": "dzert",   "conj": 1, "f": "dzeru dzer dzer dzeram dzerat" },
+    { "lemma": "strādāt", "conj": 2, "f": "strādāju strādā strādā strādājam strādājat" },
+    { "lemma": "runāt",   "conj": 2, "f": "runāju runā runā runājam runājat" },
+    { "lemma": "dzīvot",  "conj": 2, "f": "dzīvoju dzīvo dzīvo dzīvojam dzīvojat" },
+    { "lemma": "lasīt",   "conj": 3, "f": "lasu lasi lasa lasām lasāt" },
+    { "lemma": "rakstīt", "conj": 3, "f": "rakstu raksti raksta rakstām rakstāt" },
+    { "lemma": "darīt",   "conj": 3, "f": "daru dari dara darām darāt" }
+  ],
+  "drills": ["nom-pl", "gen-sg", "dat-sg", "acc-sg", "loc-sg", "loc-pl", "pres-1sg", "pres-2sg", "pres-3", "pres-1pl", "pres-2pl"],
+  "examples": {
+    "māja:loc-sg": ["Kaķis guļ mājā.", "The cat is sleeping in the house."],
+    "skola:loc-sg": ["Viņš strādā skolā.", "He works at school."],
+    "galds:gen-sg": ["Grāmata ir uz galda.", "The book is on the table."],
+    "grāmata:acc-sg": ["Viņš lasa grāmatu.", "He reads a book."],
+    "draugs:dat-sg": ["Es dodu grāmatu draugam.", "I give the book to a friend."],
+    "lasīt:pres-1sg": ["Es lasu grāmatu.", "I am reading a book."],
+    "dzīvot:pres-1pl": ["Mēs dzīvojam Rīgā.", "We live in Riga."],
+    "strādāt:pres-3": ["Viņa strādā skolā.", "She works at school."]
+  },
+  "labels": {
+    "nom-sg": "nominative singular", "nom-pl": "nominative plural", "gen-sg": "genitive singular", "gen-pl": "genitive plural",
+    "dat-sg": "dative singular", "dat-pl": "dative plural", "acc-sg": "accusative singular", "acc-pl": "accusative plural",
+    "loc-sg": "locative singular", "loc-pl": "locative plural",
+    "pres-1sg": "present, I (es)", "pres-2sg": "present, you (tu)", "pres-3": "present, he / she / they", "pres-1pl": "present, we (mēs)", "pres-2pl": "present, you all (jūs)"
+  },
+  "notes": [
+    {
+      "id": "locative", "title": "Locative", "sub": "lokatīvs · “where?” “when?”", "group": "cases", "kind": "case", "case": "loc",
+      "about": ["Where something is: in, at, on, with no preposition. Also when something happens, with seasons and months."],
+      "examples": [["Es dzīvoju [Rīgā].", "I live in Riga."], ["Grāmata ir [somā].", "The book is in the bag."], ["[Ziemā] ir auksti.", "It’s cold in winter."]]
+    },
+    {
+      "id": "accusative", "title": "Accusative", "sub": "akuzatīvs · “whom?” “what?”", "group": "cases", "kind": "case", "case": "acc",
+      "about": ["The thing an action is done to: the direct object. It also follows many prepositions of movement and direction, such as pa (“along”) and uz (“to”)."],
+      "examples": [["Es redzu [māju].", "I see the house."], ["Viņš lasa [grāmatu].", "He reads a book."], ["Mēs ejam uz [skolu].", "We are going to school."]]
+    },
+    {
+      "id": "genitive", "title": "Genitive", "sub": "ģenitīvs · “whose?” “of what?”", "group": "cases", "kind": "case", "case": "gen",
+      "about": ["Belonging and “of”: the owner or the thing described. It also follows prepositions such as uz (“on”) when no movement is meant."],
+      "examples": [["Tā ir [Annas] māja.", "That is Anna’s house."], ["Grāmata ir uz [galda].", "The book is on the table."], ["[Mājas] durvis ir zaļas.", "The door of the house is green."]]
+    },
+    {
+      "id": "dative", "title": "Dative", "sub": "datīvs · “to whom?” “for whom?”", "group": "cases", "kind": "case", "case": "dat",
+      "about": ["The person who receives, benefits or is helped: to or for someone."],
+      "examples": [["Es dodu grāmatu [draugam].", "I give the book to a friend."], ["Viņa palīdz [mātei].", "She helps her mother."], ["Tas pieder [brālim].", "It belongs to my brother."]]
+    },
+    {
+      "id": "conditional", "title": "Conditional mood", "sub": "vēlējuma izteiksme · “would”, “could”", "group": "verbs", "kind": "static",
+      "about": ["Says what would or could happen. Take the infinitive without its final -t and add -tu. The form is the same for every person.", "varēt → varētu (could), lasīt → lasītu (would read), zināt → zinātu (would know). The present tense instead changes with the person: es varu, tu vari."],
+      "head": ["Infinitive", "Conditional"],
+      "rows": [["varēt", "varētu"], ["lasīt", "lasītu"], ["zināt", "zinātu"], ["būt", "būtu"]],
+      "examples": [["Es [lasītu] grāmatu.", "I would read a book."], ["Kad tas [varētu] būt?", "When could that be?"], ["Viņš [zinātu] atbildi.", "He would know the answer."]]
+    },
+    {
+      "id": "present", "title": "Present tense", "sub": "tagadne · endings by conjugation", "group": "verbs", "kind": "verbs",
+      "about": ["The present tense changes with the person. Verbs fall into three conjugations, told apart by their endings: the first has a bare root, the second adds -ā- or -o- in most persons, the third takes -u in the first person singular."],
+      "examples": [["Es [lasu] grāmatu.", "I read a book."], ["Viņa [strādā] skolā.", "She works at school."], ["Mēs [dzīvojam] Rīgā.", "We live in Riga."]]
+    }
+  ]
+}

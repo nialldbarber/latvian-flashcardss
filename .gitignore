@@ -1,0 +1,8 @@
+# Personal media and local credentials
+songs/
+app/songs.json
+app/assets/songs/
+.env
+.env.*
+!.env.example
+.song-venv/

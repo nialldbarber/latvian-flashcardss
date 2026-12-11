@@ -1,0 +1,30 @@
+{
+  "$schema": "../_exact-src/exact/scripts/app.schema.json",
+  "name": "Latvian Flashcards",
+  "short_name": "Latvian Flashcards",
+  "id": "com.example.app-247e69",
+  "start_url": "/",
+  "display": "standalone",
+  "audio_session": "playback-mix",
+  "icons": [{ "src": "assets/icon-1024.png", "purpose": "any maskable" }],
+  "app": {
+    "id": "com.example.app-247e69",
+    "name": "Latvian Flashcards"
+  },
+  "host": {
+    "web": {},
+    "ios": {
+      "minimumOS": "17.0",
+      "deviceFamily": [
+        "iphone",
+        "ipad"
+      ]
+    }
+  },
+  "deploy": {
+    "store": {
+      "web": "0",
+      "ios": "0"
+    }
+  }
+}

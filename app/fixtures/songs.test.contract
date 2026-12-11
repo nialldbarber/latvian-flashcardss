@@ -1,0 +1,124 @@
+test "songs list shows progress, and the player follows the lines"
+  tap "tab-songs"
+  clock settle
+  expect tree missing "songs-empty"
+  expect text "progress-fx" == "0 / 3 lines"
+  expect tree missing "unchecked-fx"
+  tap "song-fx"
+  clock settle
+  expect text "song-title" == "Test tone"
+  expect text "song-position" == "Fixture · line 1 of 3"
+  expect tree missing "song-unchecked"
+  expect text "next-line" == "tu esi mana gaišmā,"
+  tap "tap-english"
+  expect text "line-en" == "I walk home along the dark street"
+  tap "loop"
+  expect state loopLine == true
+  tap "slow"
+  expect state slow == true
+  tap "next"
+  clock settle
+  expect text "song-position" == "Fixture · line 2 of 3"
+  expect tree missing "line-unchecked"
+
+test "lyrics are final: the player offers no way to edit a line"
+  tap "tab-songs"
+  clock settle
+  tap "song-fx"
+  clock settle
+  tap "next"
+  clock settle
+  expect text "song-position" == "Fixture · line 2 of 3"
+  expect tree missing "edit-line"
+  expect tree missing "copy-edits"
+  expect state songs.0 .lines.1 .lv == "tu esi mana gaišmā,"
+  expect state songs.0 .lines.1 .en == "you are my light"
+
+test "a word opens its sheet and is added to the Song words deck once"
+  tap "tab-songs"
+  clock settle
+  tap "song-fx"
+  clock settle
+  tap "word-word-5"
+  clock settle
+  expect text "word-surface" == "tumšo"
+  expect text "word-lemma" == "from tumšs · dark"
+  tap "add-to-deck"
+  clock data
+  clock settle
+  expect tree has "added"
+  expect state decks.0 .id == "songwords"
+  expect state decks.0 .cards.0 .front == "tumšs"
+  expect state decks.0 .cards.0 .exampleStart == 16
+
+test "every song line is studied: listen, then gap, then order"
+  tap "tab-songs"
+  clock settle
+  tap "song-fx"
+  clock settle
+  tap "study-song"
+  clock data
+  clock settle
+  expect text "heading" == "SONG LINE · LISTEN · TEST TONE"
+  expect text "count" == "0 / 3"
+  tap "reveal"
+  clock settle
+  expect text "line-lv" == "es eju mājās pa tumšo ielu"
+  expect text "line-en" == "I walk home along the dark street"
+  tap "easy"
+  clock data
+  clock settle
+  expect text "heading" == "SONG LINE · GAP · TEST TONE"
+  tap "option-mājās"
+  clock data
+  clock settle
+  expect text "gap-result" == "Correct"
+  tap "good"
+  clock data
+  clock settle
+  expect text "heading" == "SONG LINE · ORDER · TEST TONE"
+  tap "tile-t1"
+  tap "tile-t2"
+  tap "tile-t3"
+  tap "tile-t4"
+  tap "tile-t5"
+  tap "tile-t6"
+  tap "check-order"
+  clock data
+  clock settle
+  expect text "order-verdict" == "Correct"
+  tap "good"
+  clock data
+  clock settle
+  expect text "heading" == "SONG LINE · LISTEN · TEST TONE"
+  tap "reveal"
+  clock settle
+  expect text "line-lv" == "tu esi mana gaišmā,"
+
+
+test "scrubbing seeks both ways while paused and exits line repeat"
+  tap "tab-songs"
+  clock settle
+  tap "song-fx"
+  clock settle
+  tap "tap-english"
+  tap "loop"
+  type "song-scrubber" "4.5"
+  clock data
+  expect state at == 4.5
+  expect state paused == true
+  expect state loopLine == false
+  expect text "song-position" == "Fixture · line 3 of 3"
+  expect text "time" == "0:04"
+  expect tree missing "english"
+  type "song-scrubber" "0.5"
+  clock data
+  expect state at == 0.5
+  expect state paused == true
+  expect text "song-position" == "Fixture · line 1 of 3"
+  type "song-scrubber" "0"
+  expect state at == 0
+  tap "play"
+  type "song-scrubber" "2.5"
+  expect state paused == false
+  expect text "song-position" == "Fixture · line 2 of 3"
